@@ -1,0 +1,63 @@
+path	nonempty_data_rows	connection_engine_hints
+ojp-client-cpp-odbc/tests/testdata/cockroachdb_l1_connection.csv	1	postgresql
+ojp-client-cpp-odbc/tests/testdata/db2_l1_connection.csv	1	db2
+ojp-client-cpp-odbc/tests/testdata/h2_l1_connection.csv	1	h2
+ojp-client-cpp-odbc/tests/testdata/h2_l7_connection.csv	1	h2
+ojp-client-cpp-odbc/tests/testdata/mariadb_l1_connection.csv	2	mariadb,mysql
+ojp-client-cpp-odbc/tests/testdata/oracle_l1_connection.csv	1	oracle
+ojp-client-cpp-odbc/tests/testdata/postgresql_l1_connection.csv	1	postgresql
+ojp-client-cpp-odbc/tests/testdata/sqlserver_l1_connection.csv	1	sqlserver
+ojp-client-dart-drift/testdata/h2_l1_connection.csv	1	h2
+ojp-client-dotnet-ado-net/tests/Ojp.Client.IntegrationTests/TestData/h2_l1_connection.csv	1	h2
+ojp-client-go-database-sql/client/testdata/h2_l1_connection.csv	1	h2
+ojp-client-php-pdo/tests/testdata/h2_l1_connection.csv	1	h2
+ojp-client-python-dbapi/tests/resources/all_databases.csv	8	cockroachdb,db2,h2,mariadb,mysql,oracle,postgresql,sqlserver
+ojp-client-python-dbapi/tests/resources/h2.csv	3	h2
+ojp-client-python-dbapi/tests/resources/h2_database.csv	3	h2
+ojp-client-python-dbapi/tests/resources/h2_multinode.csv	1	h2
+ojp-client-python-dbapi/tests/resources/h2_shared.csv	1	h2
+ojp-client-ruby-dbi/test/testdata/h2_l1_connection.csv	1	h2
+ojp-jdbc-driver/src/test/resources/cockroachdb_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/cockroachdb_lob_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/db2_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/db2_connections_with_record_counts.csv	6	
+ojp-jdbc-driver/src/test/resources/db2_lob_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/h2_cockroachdb_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/h2_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/h2_database_connection_budget.csv	1	
+ojp-jdbc-driver/src/test/resources/h2_lob_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/h2_mysql_mariadb_connections.csv	3	
+ojp-jdbc-driver/src/test/resources/h2_mysql_mariadb_oracle_connections.csv	4	
+ojp-jdbc-driver/src/test/resources/h2_mysql_mariadb_oracle_lob_connections.csv	8	
+ojp-jdbc-driver/src/test/resources/h2_oracle_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/h2_postgres_connections.csv	3	
+ojp-jdbc-driver/src/test/resources/h2_postgres_connections_with_record_counts.csv	18	
+ojp-jdbc-driver/src/test/resources/h2_postgres_lob_connections.csv	6	
+ojp-jdbc-driver/src/test/resources/h2_postgres_mysql_mariadb_oracle_sqlserver_connections.csv	10	
+ojp-jdbc-driver/src/test/resources/h2_xa_registry_rebalance.csv	1	
+ojp-jdbc-driver/src/test/resources/mariadb_xa_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/multinode_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/mysql_mariadb_connection.csv	2	
+ojp-jdbc-driver/src/test/resources/mysql_mariadb_lob_connections.csv	4	
+ojp-jdbc-driver/src/test/resources/mysql_xa_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/oracle_connections.csv	1	
+ojp-jdbc-driver/src/test/resources/oracle_connections_with_record_counts.csv	6	
+ojp-jdbc-driver/src/test/resources/oracle_lob_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/oracle_xa_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/postgres_connection.csv	2	
+ojp-jdbc-driver/src/test/resources/postgres_lob_connections.csv	2	
+ojp-jdbc-driver/src/test/resources/postgres_multinode_database_connection_budget.csv	1	postgresql
+ojp-jdbc-driver/src/test/resources/postgres_xa_connection.csv	1	
+ojp-jdbc-driver/src/test/resources/postgres_xa_database_connection_budget.csv	1	postgresql
+ojp-jdbc-driver/src/test/resources/server_priority_connection.csv	2	
+ojp-jdbc-driver/src/test/resources/sqlserver_connections.csv	1	
+ojp-jdbc-driver/src/test/resources/sqlserver_xa_connection.csv	1	
+ojp-node-driver/testdata/cockroachdb_connections.csv	1	postgresql
+ojp-node-driver/testdata/db2_connections.csv	1	db2
+ojp-node-driver/testdata/h2_connections.csv	2	h2
+ojp-node-driver/testdata/h2_multinode_connections.csv	1	h2
+ojp-node-driver/testdata/mariadb_connections.csv	1	mariadb
+ojp-node-driver/testdata/mysql_connections.csv	1	mysql
+ojp-node-driver/testdata/oracle_connections.csv	1	oracle
+ojp-node-driver/testdata/postgresql_connections.csv	1	postgresql
+ojp-node-driver/testdata/sqlserver_connections.csv	1	sqlserver
