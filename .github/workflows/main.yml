@@ -2617,7 +2617,7 @@ jobs:
     needs: [detect-changes, h2-integration-gate, resolve-version, build-ojp-image, build-jdbc]
     if: ${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}
     strategy:
-      max-parallel: 1
+      max-parallel: 2
       matrix:
         run: [1, 2, 3, 4, 5]
 
@@ -3029,7 +3029,7 @@ jobs:
     needs: [detect-changes, h2-integration-gate, resolve-version, build-ojp-image, build-jdbc]
     if: ${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}
     strategy:
-      max-parallel: 1
+      max-parallel: 2
       matrix:
         run: [1, 2, 3, 4, 5]
 

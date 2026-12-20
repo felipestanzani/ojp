@@ -8,3 +8,9 @@
 - Open questions are fork runner capacity, the failure behind the historical multinode serial cap, authoritative required-check settings, per-job cache hits, missing CI class-level timing and whether separate Oracle class shards preserve order and isolation.
 
 The audit ends at the proposed implementation plan. Changes and fork execution await the implementation phase.
+
+## Implementation
+
+- Implemented the bounded multinode matrix pilot in an isolated worktree at the verified audit revision.
+- Completed static workflow, graph, matrix, coverage and security comparisons. See [implementation results](IMPLEMENTATION.md) and the [before-and-after dependency graph](BEFORE-AFTER-GRAPH.md).
+- Hosted validation is pending explicit authorization. The implementation record lists the prerequisites for the remaining candidates.
