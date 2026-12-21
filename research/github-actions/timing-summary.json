@@ -1,0 +1,7219 @@
+{
+  "unit": "seconds unless bytes or counts",
+  "push_reference_ids": [
+    50404481376,
+    50176593780
+  ],
+  "push_comparison_ids": [
+    50404481376,
+    50176593780,
+    49656794854,
+    49356520431,
+    49161669699
+  ],
+  "main_recent_event_counts": [
+    {
+      "event": "pull_request",
+      "conclusion": "failure",
+      "first_attempt": true,
+      "count": 25
+    },
+    {
+      "event": "pull_request",
+      "conclusion": "action_required",
+      "first_attempt": true,
+      "count": 10
+    },
+    {
+      "event": "pull_request",
+      "conclusion": "success",
+      "first_attempt": false,
+      "count": 7
+    },
+    {
+      "event": "push",
+      "conclusion": "success",
+      "first_attempt": true,
+      "count": 5
+    },
+    {
+      "event": "push",
+      "conclusion": "failure",
+      "first_attempt": true,
+      "count": 5
+    },
+    {
+      "event": "pull_request",
+      "conclusion": "failure",
+      "first_attempt": false,
+      "count": 9
+    },
+    {
+      "event": "push",
+      "conclusion": "failure",
+      "first_attempt": false,
+      "count": 3
+    },
+    {
+      "event": "pull_request",
+      "conclusion": "cancelled",
+      "first_attempt": true,
+      "count": 1
+    }
+  ],
+  "full_push": {
+    "workflow_wall_s": {
+      "n": 5,
+      "median": 2588,
+      "p90": 3055,
+      "min": 2374,
+      "max": 3055
+    },
+    "runner_s": {
+      "n": 5,
+      "median": 18032,
+      "p90": 20958,
+      "min": 17007,
+      "max": 20958
+    },
+    "peak": {
+      "n": 5,
+      "median": 20,
+      "p90": 20,
+      "min": 15,
+      "max": 20
+    },
+    "queue_s": {
+      "n": 395,
+      "median": 82,
+      "p90": 723,
+      "min": 1,
+      "max": 1656
+    },
+    "first_test_s": {
+      "n": 5,
+      "median": 15,
+      "p90": 51,
+      "min": 13,
+      "max": 51
+    },
+    "first_jdbc_h2_s": {
+      "n": 5,
+      "median": 615,
+      "p90": 786,
+      "min": 563,
+      "max": 786
+    },
+    "first_report_gate_s": {
+      "n": 5,
+      "median": 339,
+      "p90": 368,
+      "min": 227,
+      "max": 368
+    },
+    "h2_gate_s": {
+      "n": 5,
+      "median": 720,
+      "p90": 904,
+      "min": 710,
+      "max": 904
+    },
+    "regular_last_finish_s": {
+      "n": 5,
+      "median": 2579,
+      "p90": 2869,
+      "min": 2367,
+      "max": 2869
+    }
+  },
+  "more_current_push": {
+    "workflow_wall_s": {
+      "n": 2,
+      "median": 2773.5,
+      "p90": 2959,
+      "min": 2588,
+      "max": 2959
+    },
+    "runner_s": {
+      "n": 2,
+      "median": 18099.5,
+      "p90": 18167,
+      "min": 18032,
+      "max": 18167
+    },
+    "peak": {
+      "n": 2,
+      "median": 17.5,
+      "p90": 20,
+      "min": 15,
+      "max": 20
+    },
+    "queue_s": {
+      "n": 158,
+      "median": 145.0,
+      "p90": 793,
+      "min": 1,
+      "max": 1656
+    },
+    "first_test_s": {
+      "n": 2,
+      "median": 32.5,
+      "p90": 51,
+      "min": 14,
+      "max": 51
+    },
+    "first_jdbc_h2_s": {
+      "n": 2,
+      "median": 688.5,
+      "p90": 786,
+      "min": 591,
+      "max": 786
+    },
+    "first_report_gate_s": {
+      "n": 2,
+      "median": 290.5,
+      "p90": 354,
+      "min": 227,
+      "max": 354
+    },
+    "h2_gate_s": {
+      "n": 2,
+      "median": 812.0,
+      "p90": 904,
+      "min": 720,
+      "max": 904
+    },
+    "regular_last_finish_s": {
+      "n": 2,
+      "median": 2724.0,
+      "p90": 2869,
+      "min": 2579,
+      "max": 2869
+    }
+  },
+  "run_attempts": [
+    {
+      "id": 50687684203,
+      "attempt": 1,
+      "latest_attempt": 2,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 79,
+      "runner_jobs": 78,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 2397,
+      "runner_s": 14695,
+      "peak": 20
+    },
+    {
+      "id": 50687684203,
+      "attempt": 2,
+      "latest_attempt": 2,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 21,
+      "runner_jobs": 21,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 2778,
+      "runner_s": 3328,
+      "peak": 8
+    },
+    {
+      "id": 50637098614,
+      "attempt": 1,
+      "latest_attempt": 3,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-20T14:24:27Z",
+      "head": "50de844e5f23c09789d554cfcfbf0e1f9b796aad",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 33,
+      "runner_jobs": 13,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 327,
+      "runner_s": 1180,
+      "peak": 10
+    },
+    {
+      "id": 50637098614,
+      "attempt": 2,
+      "latest_attempt": 3,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-20T14:24:27Z",
+      "head": "50de844e5f23c09789d554cfcfbf0e1f9b796aad",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 67,
+      "runner_jobs": 67,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 3644,
+      "runner_s": 10536,
+      "peak": 20
+    },
+    {
+      "id": 50404481376,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "main.yml",
+      "created": "2026-12-18T22:46:24Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 79,
+      "runner_jobs": 79,
+      "workflow_wall_s": 2588,
+      "observed_job_span_s": 2571,
+      "runner_s": 18167,
+      "peak": 20,
+      "first_test_s": 51,
+      "first_jdbc_h2_s": 591,
+      "first_report_gate_s": 227,
+      "h2_gate_s": 720,
+      "regular_last_finish_s": 2579,
+      "last_before_result": "Multinode Integration Test (Run 5)"
+    },
+    {
+      "id": 50286545178,
+      "attempt": 2,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-18T11:32:45Z",
+      "head": "c0c29257b0edd31336753f02fb71177742bb6911",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 40,
+      "runner_jobs": 18,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 581,
+      "runner_s": 1675,
+      "peak": 8
+    },
+    {
+      "id": 50286545178,
+      "attempt": 3,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-18T11:32:45Z",
+      "head": "c0c29257b0edd31336753f02fb71177742bb6911",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 72,
+      "runner_jobs": 61,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 9472,
+      "runner_s": 11032,
+      "peak": 20
+    },
+    {
+      "id": 50286545178,
+      "attempt": 4,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-18T11:32:45Z",
+      "head": "c0c29257b0edd31336753f02fb71177742bb6911",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 72,
+      "runner_jobs": 61,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 13255,
+      "runner_s": 12935,
+      "peak": 19
+    },
+    {
+      "id": 50176593780,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "main.yml",
+      "created": "2026-12-17T22:48:08Z",
+      "head": "09820cb75f469d61ef5cc1cf4900c8b0a3a60168",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 79,
+      "runner_jobs": 79,
+      "workflow_wall_s": 2959,
+      "observed_job_span_s": 2956,
+      "runner_s": 18032,
+      "peak": 15,
+      "first_test_s": 14,
+      "first_jdbc_h2_s": 786,
+      "first_report_gate_s": 354,
+      "h2_gate_s": 904,
+      "regular_last_finish_s": 2869,
+      "last_before_result": "Oracle Tests (JDK 25)"
+    },
+    {
+      "id": 49656794854,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "main.yml",
+      "created": "2026-12-15T21:53:49Z",
+      "head": "b9f7150a519d8efd23b5155de758c1a917785c4f",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 79,
+      "runner_jobs": 79,
+      "workflow_wall_s": 2374,
+      "observed_job_span_s": 2371,
+      "runner_s": 17007,
+      "peak": 20,
+      "first_test_s": 15,
+      "first_jdbc_h2_s": 563,
+      "first_report_gate_s": 247,
+      "h2_gate_s": 717,
+      "regular_last_finish_s": 2367,
+      "last_before_result": "Multinode Integration Test (Run 5)"
+    },
+    {
+      "id": 49593471394,
+      "attempt": 2,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-15T16:45:49Z",
+      "head": "b49799dcbfa9e79bc2cf22674928a6c8685282aa",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 40,
+      "runner_jobs": 22,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 629,
+      "runner_s": 2422,
+      "peak": 10
+    },
+    {
+      "id": 49593471394,
+      "attempt": 3,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-15T16:45:49Z",
+      "head": "b49799dcbfa9e79bc2cf22674928a6c8685282aa",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 60,
+      "runner_jobs": 60,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 2551,
+      "runner_s": 12716,
+      "peak": 18
+    },
+    {
+      "id": 49589326440,
+      "attempt": 2,
+      "latest_attempt": 2,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-15T16:26:56Z",
+      "head": "76c59eae336a83b24d2fc4740ef8939b7e3874dd",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 30,
+      "runner_jobs": 3,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 29,
+      "runner_s": 23,
+      "peak": 1
+    },
+    {
+      "id": 49496745184,
+      "attempt": 2,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-15T08:22:43Z",
+      "head": "6a6b0548331d7db0fdf08c1f6bcba25bb6b8ed1e",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 40,
+      "runner_jobs": 22,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 591,
+      "runner_s": 2150,
+      "peak": 9
+    },
+    {
+      "id": 49496745184,
+      "attempt": 3,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-15T08:22:43Z",
+      "head": "6a6b0548331d7db0fdf08c1f6bcba25bb6b8ed1e",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 60,
+      "runner_jobs": 60,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 2439,
+      "runner_s": 12220,
+      "peak": 20
+    },
+    {
+      "id": 49356520431,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "main.yml",
+      "created": "2026-12-14T18:08:49Z",
+      "head": "747b3ec9239d7798c8346189e51630728ac1f2d0",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 79,
+      "runner_jobs": 79,
+      "workflow_wall_s": 3055,
+      "observed_job_span_s": 3052,
+      "runner_s": 20958,
+      "peak": 20,
+      "first_test_s": 16,
+      "first_jdbc_h2_s": 694,
+      "first_report_gate_s": 339,
+      "h2_gate_s": 862,
+      "regular_last_finish_s": 2780,
+      "last_before_result": "Multinode Integration Test (Run 5)"
+    },
+    {
+      "id": 49161669699,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "main.yml",
+      "created": "2026-12-13T20:45:56Z",
+      "head": "b175196323c02b5db0d7671e7fc0e67b6affc45f",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 79,
+      "runner_jobs": 79,
+      "workflow_wall_s": 2474,
+      "observed_job_span_s": 2472,
+      "runner_s": 17972,
+      "peak": 20,
+      "first_test_s": 13,
+      "first_jdbc_h2_s": 615,
+      "first_report_gate_s": 368,
+      "h2_gate_s": 710,
+      "regular_last_finish_s": 2470,
+      "last_before_result": "Multinode Integration Test (Run 5)"
+    },
+    {
+      "id": 49154205349,
+      "attempt": 2,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-13T19:35:48Z",
+      "head": "4c2b3100e6ef007c07782ced056ec2b20208df30",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 40,
+      "runner_jobs": 22,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 613,
+      "runner_s": 2131,
+      "peak": 10
+    },
+    {
+      "id": 49154205349,
+      "attempt": 3,
+      "latest_attempt": 4,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-13T19:35:48Z",
+      "head": "4c2b3100e6ef007c07782ced056ec2b20208df30",
+      "latest_conclusion": "success",
+      "job_set_complete": false,
+      "jobs": 60,
+      "runner_jobs": 60,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 1879,
+      "runner_s": 11564,
+      "peak": 20
+    },
+    {
+      "id": 49144442326,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-13T18:04:20Z",
+      "head": "21ede629dbab416e447c1b28acb39a5aa8fa6d33",
+      "latest_conclusion": "cancelled",
+      "job_set_complete": true,
+      "jobs": 30,
+      "runner_jobs": 2,
+      "workflow_wall_s": 29,
+      "observed_job_span_s": 24,
+      "runner_s": 22,
+      "peak": 1
+    },
+    {
+      "id": 50693135249,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "main.yml",
+      "created": "2026-12-20T23:12:06Z",
+      "head": "a6b089695de528841c774bd10c8736fb6c0015fd",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 33,
+      "runner_jobs": 13,
+      "workflow_wall_s": 258,
+      "observed_job_span_s": 253,
+      "runner_s": 1157,
+      "peak": 10
+    },
+    {
+      "id": 50693135073,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "php-pdo-crud-test.yml",
+      "created": "2026-12-20T23:12:05Z",
+      "head": "a6b089695de528841c774bd10c8736fb6c0015fd",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 141,
+      "observed_job_span_s": 134,
+      "runner_s": 122,
+      "peak": 1
+    },
+    {
+      "id": 50687684140,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "php-pdo-crud-test.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 140,
+      "observed_job_span_s": 132,
+      "runner_s": 119,
+      "peak": 1
+    },
+    {
+      "id": 50404481355,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "php-pdo-crud-test.yml",
+      "created": "2026-12-18T22:46:23Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 191,
+      "observed_job_span_s": 183,
+      "runner_s": 171,
+      "peak": 1
+    },
+    {
+      "id": 50693135015,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "go-h2.yml",
+      "created": "2026-12-20T23:12:05Z",
+      "head": "a6b089695de528841c774bd10c8736fb6c0015fd",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 101,
+      "observed_job_span_s": 83,
+      "runner_s": 61,
+      "peak": 1
+    },
+    {
+      "id": 50687684219,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "go-h2.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 191,
+      "observed_job_span_s": 185,
+      "runner_s": 171,
+      "peak": 1
+    },
+    {
+      "id": 50404481274,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "go-h2.yml",
+      "created": "2026-12-18T22:46:23Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 222,
+      "observed_job_span_s": 199,
+      "runner_s": 187,
+      "peak": 1
+    },
+    {
+      "id": 50693134976,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "dart-h2-l1.yml",
+      "created": "2026-12-20T23:12:05Z",
+      "head": "a6b089695de528841c774bd10c8736fb6c0015fd",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 170,
+      "observed_job_span_s": 162,
+      "runner_s": 148,
+      "peak": 1
+    },
+    {
+      "id": 50687684133,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "dart-h2-l1.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 138,
+      "observed_job_span_s": 132,
+      "runner_s": 120,
+      "peak": 1
+    },
+    {
+      "id": 50404481292,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "dart-h2-l1.yml",
+      "created": "2026-12-18T22:46:23Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 172,
+      "observed_job_span_s": 164,
+      "runner_s": 149,
+      "peak": 1
+    },
+    {
+      "id": 50693134997,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "pull_request",
+      "workflow": "node-client-integration.yml",
+      "created": "2026-12-20T23:12:05Z",
+      "head": "a6b089695de528841c774bd10c8736fb6c0015fd",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 9,
+      "runner_jobs": 9,
+      "workflow_wall_s": 417,
+      "observed_job_span_s": 395,
+      "runner_s": 1579,
+      "peak": 7
+    },
+    {
+      "id": 50687684116,
+      "attempt": 2,
+      "latest_attempt": 2,
+      "event": "pull_request",
+      "workflow": "node-client-integration.yml",
+      "created": "2026-12-20T22:19:21Z",
+      "head": "afbb67e251e57d36897d21aea9fe7144c861623a",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 9,
+      "runner_jobs": 9,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 2739,
+      "runner_s": 1496,
+      "peak": 6
+    },
+    {
+      "id": 50404481207,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "node-client-integration.yml",
+      "created": "2026-12-18T22:46:23Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 9,
+      "runner_jobs": 9,
+      "workflow_wall_s": 601,
+      "observed_job_span_s": 590,
+      "runner_s": 1915,
+      "peak": 7
+    },
+    {
+      "id": 50404481283,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "push",
+      "workflow": "meterian-scanner.yml",
+      "created": "2026-12-18T22:46:23Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 2,
+      "runner_jobs": 2,
+      "workflow_wall_s": 160,
+      "observed_job_span_s": 136,
+      "runner_s": 114,
+      "peak": 1
+    },
+    {
+      "id": 50578378595,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "schedule",
+      "workflow": "meterian-scanner.yml",
+      "created": "2026-12-20T03:59:28Z",
+      "head": "c1cf9233a8f817e12614bc16ce60b31982042f35",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 3,
+      "runner_jobs": 3,
+      "workflow_wall_s": 133,
+      "observed_job_span_s": 126,
+      "runner_s": 219,
+      "peak": 2
+    },
+    {
+      "id": 46839715937,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "workflow_dispatch",
+      "workflow": "release.yml",
+      "created": "2026-12-02T08:16:03Z",
+      "head": "4b251d1ce7ee783058aabb5b4118e3ff45d7b05b",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 1,
+      "runner_jobs": 1,
+      "workflow_wall_s": 744,
+      "observed_job_span_s": 726,
+      "runner_s": 726,
+      "peak": 1
+    },
+    {
+      "id": 44926056830,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "workflow_dispatch",
+      "workflow": "release.yml",
+      "created": "2026-11-21T16:42:45Z",
+      "head": "ff0910fd450e3730cea1f467d664b50f9dc792b4",
+      "latest_conclusion": "failure",
+      "job_set_complete": true,
+      "jobs": 1,
+      "runner_jobs": 1,
+      "workflow_wall_s": 2039,
+      "observed_job_span_s": 2028,
+      "runner_s": 2028,
+      "peak": 1
+    },
+    {
+      "id": 49486699677,
+      "attempt": 2,
+      "latest_attempt": 2,
+      "event": "workflow_dispatch",
+      "workflow": "release-odbc.yml",
+      "created": "2026-12-15T07:17:48Z",
+      "head": "b7032456a79915501201bf790c27fe339fe75df4",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 13,
+      "runner_jobs": 13,
+      "workflow_wall_s": null,
+      "observed_job_span_s": 1040,
+      "runner_s": 873,
+      "peak": 5
+    },
+    {
+      "id": 49393506609,
+      "attempt": 1,
+      "latest_attempt": 1,
+      "event": "schedule",
+      "workflow": "refresh-ci-base-images.yml",
+      "created": "2026-12-14T21:09:55Z",
+      "head": "2734876f758548900264ffbb7d066f2e7dae63f8",
+      "latest_conclusion": "success",
+      "job_set_complete": true,
+      "jobs": 1,
+      "runner_jobs": 1,
+      "workflow_wall_s": 16,
+      "observed_job_span_s": 13,
+      "runner_s": 13,
+      "peak": 1
+    }
+  ],
+  "job_groups_full_push": {
+    ".NET ADO.NET L1 Test against H2": {
+      "runner_s": {
+        "n": 5,
+        "median": 168,
+        "p90": 223,
+        "min": 134,
+        "max": 223
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 7,
+        "min": 2,
+        "max": 7
+      }
+    },
+    "Build & Test (H2 - Fast Fail-Fast)": {
+      "runner_s": {
+        "n": 40,
+        "median": 122.5,
+        "p90": 188,
+        "min": 81,
+        "max": 233
+      },
+      "queue_s": {
+        "n": 40,
+        "median": 6.0,
+        "p90": 26,
+        "min": 2,
+        "max": 33
+      }
+    },
+    "Build shared JDBC test artifacts": {
+      "runner_s": {
+        "n": 20,
+        "median": 119.0,
+        "p90": 171,
+        "min": 93,
+        "max": 190
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 6,
+        "min": 1,
+        "max": 22
+      }
+    },
+    "Build shared OJP Server image": {
+      "runner_s": {
+        "n": 5,
+        "median": 243,
+        "p90": 252,
+        "min": 167,
+        "max": 252
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 82,
+        "min": 2,
+        "max": 82
+      }
+    },
+    "C++ ODBC H2 L1-L9 Tests": {
+      "runner_s": {
+        "n": 5,
+        "median": 272,
+        "p90": 340,
+        "min": 250,
+        "max": 340
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 6,
+        "min": 2,
+        "max": 6
+      }
+    },
+    "C++ ODBC MariaDB/MySQL L1-L10 Tests": {
+      "runner_s": {
+        "n": 5,
+        "median": 319,
+        "p90": 368,
+        "min": 286,
+        "max": 368
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 69,
+        "p90": 422,
+        "min": 2,
+        "max": 422
+      }
+    },
+    "C++ ODBC PostgreSQL L1-L10 Tests": {
+      "runner_s": {
+        "n": 5,
+        "median": 295,
+        "p90": 360,
+        "min": 199,
+        "max": 360
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 301,
+        "p90": 422,
+        "min": 151,
+        "max": 422
+      }
+    },
+    "C++ ODBC SQL Server L1-L10 Tests": {
+      "runner_s": {
+        "n": 5,
+        "median": 293,
+        "p90": 378,
+        "min": 229,
+        "max": 378
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 7,
+        "p90": 398,
+        "min": 2,
+        "max": 398
+      }
+    },
+    "C++ ODBC database integration (cockroachdb) / cockroachdb L1 and above": {
+      "runner_s": {
+        "n": 5,
+        "median": 270,
+        "p90": 326,
+        "min": 168,
+        "max": 326
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 121,
+        "p90": 274,
+        "min": 86,
+        "max": 274
+      }
+    },
+    "C++ ODBC database integration (db2) / db2 L1 and above": {
+      "runner_s": {
+        "n": 5,
+        "median": 373,
+        "p90": 403,
+        "min": 348,
+        "max": 403
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 131,
+        "p90": 267,
+        "min": 115,
+        "max": 267
+      }
+    },
+    "C++ ODBC database integration (oracle) / oracle L1 and above": {
+      "runner_s": {
+        "n": 5,
+        "median": 356,
+        "p90": 387,
+        "min": 260,
+        "max": 387
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 124,
+        "p90": 247,
+        "min": 11,
+        "max": 247
+      }
+    },
+    "CockroachDB Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 130.0,
+        "p90": 149,
+        "min": 91,
+        "max": 163
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 95.0,
+        "p90": 385,
+        "min": 1,
+        "max": 408
+      }
+    },
+    "DB2 Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 315.0,
+        "p90": 397,
+        "min": 268,
+        "max": 423
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 7.5,
+        "p90": 480,
+        "min": 1,
+        "max": 493
+      }
+    },
+    "JDBC PostgreSQL mTLS Integration Test": {
+      "runner_s": {
+        "n": 5,
+        "median": 71,
+        "p90": 113,
+        "min": 57,
+        "max": 113
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 323,
+        "p90": 720,
+        "min": 1,
+        "max": 720
+      }
+    },
+    "JDBC mariadb mTLS Integration Test": {
+      "runner_s": {
+        "n": 5,
+        "median": 73,
+        "p90": 95,
+        "min": 54,
+        "max": 95
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 367,
+        "p90": 784,
+        "min": 120,
+        "max": 784
+      }
+    },
+    "JDBC mysql mTLS Integration Test": {
+      "runner_s": {
+        "n": 5,
+        "median": 92,
+        "p90": 126,
+        "min": 65,
+        "max": 126
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 397,
+        "p90": 758,
+        "min": 1,
+        "max": 758
+      }
+    },
+    "JDBC oracle mTLS Integration Test": {
+      "runner_s": {
+        "n": 5,
+        "median": 145,
+        "p90": 195,
+        "min": 132,
+        "max": 195
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 460,
+        "p90": 793,
+        "min": 118,
+        "max": 793
+      }
+    },
+    "JDBC sqlserver mTLS Integration Test": {
+      "runner_s": {
+        "n": 5,
+        "median": 108,
+        "p90": 1654,
+        "min": 86,
+        "max": 1654
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 383,
+        "p90": 783,
+        "min": 2,
+        "max": 783
+      }
+    },
+    "Main CI Result": {
+      "runner_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 271,
+        "min": 1,
+        "max": 271
+      }
+    },
+    "MariaDB Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 113.0,
+        "p90": 133,
+        "min": 72,
+        "max": 170
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 145.0,
+        "p90": 298,
+        "min": 2,
+        "max": 501
+      }
+    },
+    "Multinode Integration Test": {
+      "runner_s": {
+        "n": 25,
+        "median": 289,
+        "p90": 314,
+        "min": 255,
+        "max": 324
+      },
+      "queue_s": {
+        "n": 25,
+        "median": 999,
+        "p90": 1563,
+        "min": 2,
+        "max": 1656
+      }
+    },
+    "Multinode XA Integration Test": {
+      "runner_s": {
+        "n": 25,
+        "median": 172,
+        "p90": 202,
+        "min": 149,
+        "max": 206
+      },
+      "queue_s": {
+        "n": 25,
+        "median": 738,
+        "p90": 1095,
+        "min": 89,
+        "max": 1356
+      }
+    },
+    "MySQL Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 117.0,
+        "p90": 135,
+        "min": 77,
+        "max": 143
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 6.5,
+        "p90": 310,
+        "min": 1,
+        "max": 791
+      }
+    },
+    "Oracle Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 1088.5,
+        "p90": 1225,
+        "min": 823,
+        "max": 1261
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 247.0,
+        "p90": 697,
+        "min": 3,
+        "max": 797
+      }
+    },
+    "PostgreSQL Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 247.5,
+        "p90": 272,
+        "min": 187,
+        "max": 303
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 70.0,
+        "p90": 308,
+        "min": 1,
+        "max": 480
+      }
+    },
+    "Python DB-API Tests against H2": {
+      "runner_s": {
+        "n": 5,
+        "median": 258,
+        "p90": 327,
+        "min": 222,
+        "max": 327
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 14,
+        "min": 2,
+        "max": 14
+      }
+    },
+    "Python DB-API Tests against PostgreSQL": {
+      "runner_s": {
+        "n": 5,
+        "median": 241,
+        "p90": 262,
+        "min": 160,
+        "max": 262
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 101,
+        "min": 1,
+        "max": 101
+      }
+    },
+    "Python DB-API Tests against cockroachdb": {
+      "runner_s": {
+        "n": 5,
+        "median": 162,
+        "p90": 214,
+        "min": 107,
+        "max": 214
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 131,
+        "p90": 491,
+        "min": 3,
+        "max": 491
+      }
+    },
+    "Python DB-API Tests against db2": {
+      "runner_s": {
+        "n": 5,
+        "median": 277,
+        "p90": 357,
+        "min": 235,
+        "max": 357
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 161,
+        "p90": 512,
+        "min": 3,
+        "max": 512
+      }
+    },
+    "Python DB-API Tests against mariadb": {
+      "runner_s": {
+        "n": 5,
+        "median": 192,
+        "p90": 247,
+        "min": 171,
+        "max": 247
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 133,
+        "p90": 264,
+        "min": 1,
+        "max": 264
+      }
+    },
+    "Python DB-API Tests against mysql": {
+      "runner_s": {
+        "n": 5,
+        "median": 263,
+        "p90": 268,
+        "min": 190,
+        "max": 268
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 147,
+        "p90": 477,
+        "min": 3,
+        "max": 477
+      }
+    },
+    "Python DB-API Tests against oracle": {
+      "runner_s": {
+        "n": 5,
+        "median": 261,
+        "p90": 309,
+        "min": 245,
+        "max": 309
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 229,
+        "p90": 469,
+        "min": 1,
+        "max": 469
+      }
+    },
+    "Python DB-API Tests against sqlserver": {
+      "runner_s": {
+        "n": 5,
+        "median": 214,
+        "p90": 287,
+        "min": 164,
+        "max": 287
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 267,
+        "p90": 498,
+        "min": 1,
+        "max": 498
+      }
+    },
+    "Resolve OJP image tag": {
+      "runner_s": {
+        "n": 5,
+        "median": 15,
+        "p90": 24,
+        "min": 11,
+        "max": 24
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 7,
+        "min": 2,
+        "max": 7
+      }
+    },
+    "Ruby DBI Client Tests (H2)": {
+      "runner_s": {
+        "n": 5,
+        "median": 146,
+        "p90": 234,
+        "min": 121,
+        "max": 234
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 7,
+        "min": 2,
+        "max": 7
+      }
+    },
+    "SQL Server Integration Tests": {
+      "runner_s": {
+        "n": 20,
+        "median": 130.0,
+        "p90": 175,
+        "min": 100,
+        "max": 1227
+      },
+      "queue_s": {
+        "n": 20,
+        "median": 237.0,
+        "p90": 754,
+        "min": 2,
+        "max": 802
+      }
+    },
+    "Selected H2 Integration Tests Passed": {
+      "runner_s": {
+        "n": 5,
+        "median": 4,
+        "p90": 7,
+        "min": 2,
+        "max": 7
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 39,
+        "min": 2,
+        "max": 39
+      }
+    },
+    "Verify selected Java modules": {
+      "runner_s": {
+        "n": 5,
+        "median": 329,
+        "p90": 360,
+        "min": 180,
+        "max": 360
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 21,
+        "min": 2,
+        "max": 21
+      }
+    },
+    "detect-changes / select": {
+      "runner_s": {
+        "n": 5,
+        "median": 4,
+        "p90": 9,
+        "min": 3,
+        "max": 9
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 2,
+        "p90": 17,
+        "min": 2,
+        "max": 17
+      }
+    },
+    "notify-integration": {
+      "runner_s": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "queue_s": {
+        "n": 5,
+        "median": 269,
+        "p90": 494,
+        "min": 2,
+        "max": 494
+      }
+    }
+  },
+  "step_groups_full_push": {
+    ".NET ADO.NET L1 Test against H2": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 56,
+        "p90": 82,
+        "min": 47,
+        "max": 82
+      },
+      "Build and Install (ojp-grpc-commons)": {
+        "n": 5,
+        "median": 45,
+        "p90": 81,
+        "min": 38,
+        "max": 81
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Download open source JDBC drivers": {
+        "n": 5,
+        "median": 17,
+        "p90": 22,
+        "min": 15,
+        "max": 22
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 6,
+        "p90": 7,
+        "min": 5,
+        "max": 7
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Restore JDBC driver cache": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up .NET 8": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restore JDBC driver cache": {
+        "n": 5,
+        "median": 0,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Run all .NET tests with H2 L1 integration enabled": {
+        "n": 5,
+        "median": 21,
+        "p90": 34,
+        "min": 14,
+        "max": 34
+      },
+      "Save .NET H2 L1 test report and server log": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up .NET 8": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Show OJP server log": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Start OJP server": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Wait for OJP server": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 2,
+        "max": 2
+      }
+    },
+    "Build & Test (H2 - Fast Fail-Fast)": {
+      "Complete job": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 80,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 6,
+        "min": 1,
+        "max": 8
+      },
+      "Download full OJP Server Docker image": {
+        "n": 20,
+        "median": 5.0,
+        "p90": 10,
+        "min": 2,
+        "max": 36
+      },
+      "Git checkout": {
+        "n": 40,
+        "median": 5.0,
+        "p90": 11,
+        "min": 4,
+        "max": 22
+      },
+      "Load OJP Server Docker image": {
+        "n": 40,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Post Git checkout": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Restore shared JDBC build": {
+        "n": 40,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 7
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 2.5,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for build": {
+        "n": 40,
+        "median": 2.0,
+        "p90": 5,
+        "min": 1,
+        "max": 6
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 10,
+        "median": 2.0,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 40,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 7
+      },
+      "Show ojp-server.log": {
+        "n": 40,
+        "median": 1.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container": {
+        "n": 40,
+        "median": 2.0,
+        "p90": 4,
+        "min": 0,
+        "max": 5
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 16,
+        "median": 11.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Test (ojp-jdbc-driver) with H2 only": {
+        "n": 40,
+        "median": 76.0,
+        "p90": 139,
+        "min": 50,
+        "max": 163
+      },
+      "Verify JDBC H2 L9 XA coverage": {
+        "n": 40,
+        "median": 4.0,
+        "p90": 4,
+        "min": 2,
+        "max": 5
+      },
+      "Wait for ojp-server to start": {
+        "n": 40,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "Build shared JDBC test artifacts": {
+      "Build JDBC driver and test classes": {
+        "n": 20,
+        "median": 37.0,
+        "p90": 43,
+        "min": 29,
+        "max": 47
+      },
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 6
+      },
+      "Install JDBC reactor dependencies": {
+        "n": 20,
+        "median": 62.0,
+        "p90": 108,
+        "min": 42,
+        "max": 122
+      },
+      "Package shared build": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for JDBC": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 17 for JDBC": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 21 for JDBC": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25 for JDBC": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for reactor dependencies": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up JDK 11 for JDBC": {
+        "n": 5,
+        "median": 1,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for JDBC": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up JDK 21 for JDBC": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up JDK 25 for JDBC": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up JDK 25 for reactor dependencies": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 3
+      },
+      "Test ojp-grpc-commons": {
+        "n": 5,
+        "median": 13,
+        "p90": 15,
+        "min": 11,
+        "max": 15
+      },
+      "Upload shared build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "Build shared OJP Server image": {
+      "Build OJP Server Docker image": {
+        "n": 5,
+        "median": 58,
+        "p90": 59,
+        "min": 44,
+        "max": 59
+      },
+      "Build full OJP Server Docker image": {
+        "n": 5,
+        "median": 23,
+        "p90": 24,
+        "min": 15,
+        "max": 24
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers for all Java integration suites": {
+        "n": 5,
+        "median": 54,
+        "p90": 56,
+        "min": 26,
+        "max": 56
+      },
+      "Download OJP Server JAR": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 3,
+        "p90": 7,
+        "min": 1,
+        "max": 7
+      },
+      "Log in to GHCR": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Post Build OJP Server Docker image": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Build full OJP Server Docker image": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Log in to GHCR": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Restore JDBC driver cache": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Docker Buildx": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Resolve base image registry": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 2,
+        "max": 2
+      },
+      "Restore JDBC driver cache": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      },
+      "Save OJP Server Docker image": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 3,
+        "max": 5
+      },
+      "Set up Docker Buildx": {
+        "n": 5,
+        "median": 6,
+        "p90": 9,
+        "min": 6,
+        "max": 9
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 3,
+        "max": 5
+      },
+      "Upload OJP Server Docker image": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Upload full OJP Server Docker image": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Validate image variants": {
+        "n": 5,
+        "median": 50,
+        "p90": 65,
+        "min": 48,
+        "max": 65
+      },
+      "Verify executable server artifacts": {
+        "n": 5,
+        "median": 4,
+        "p90": 6,
+        "min": 2,
+        "max": 6
+      }
+    },
+    "C++ ODBC H2 L1-L9 Tests": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 5,
+        "p90": 9,
+        "min": 4,
+        "max": 9
+      },
+      "Install native dependencies": {
+        "n": 5,
+        "median": 12,
+        "p90": 15,
+        "min": 10,
+        "max": 15
+      },
+      "Install pyodbc": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 244,
+        "p90": 309,
+        "min": 227,
+        "max": 309
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      }
+    },
+    "C++ ODBC MariaDB/MySQL L1-L10 Tests": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 6,
+        "p90": 11,
+        "min": 4,
+        "max": 11
+      },
+      "Install native dependencies": {
+        "n": 5,
+        "median": 10,
+        "p90": 37,
+        "min": 9,
+        "max": 37
+      },
+      "Install pyodbc": {
+        "n": 5,
+        "median": 1,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 293,
+        "p90": 301,
+        "min": 265,
+        "max": 301
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      }
+    },
+    "C++ ODBC PostgreSQL L1-L10 Tests": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 6,
+        "p90": 22,
+        "min": 5,
+        "max": 22
+      },
+      "Install native dependencies": {
+        "n": 5,
+        "median": 9,
+        "p90": 31,
+        "min": 9,
+        "max": 31
+      },
+      "Install pyodbc": {
+        "n": 5,
+        "median": 2,
+        "p90": 6,
+        "min": 0,
+        "max": 6
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 269,
+        "p90": 312,
+        "min": 176,
+        "max": 312
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "C++ ODBC SQL Server L1-L10 Tests": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 5,
+        "p90": 14,
+        "min": 5,
+        "max": 14
+      },
+      "Install native dependencies": {
+        "n": 5,
+        "median": 10,
+        "p90": 26,
+        "min": 8,
+        "max": 26
+      },
+      "Install pyodbc": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Python for pyodbc": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 267,
+        "p90": 332,
+        "min": 205,
+        "max": 332
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up Python for pyodbc": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "C++ ODBC database integration (cockroachdb) / cockroachdb L1 and above": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Install C++ dependencies": {
+        "n": 5,
+        "median": 10,
+        "p90": 29,
+        "min": 8,
+        "max": 29
+      },
+      "Post Run actions/checkout@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 246,
+        "p90": 296,
+        "min": 153,
+        "max": 296
+      },
+      "Run actions/checkout@v5": {
+        "n": 5,
+        "median": 2,
+        "p90": 6,
+        "min": 1,
+        "max": 6
+      },
+      "Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "C++ ODBC database integration (db2) / db2 L1 and above": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Install C++ dependencies": {
+        "n": 5,
+        "median": 12,
+        "p90": 36,
+        "min": 9,
+        "max": 36
+      },
+      "Post Run actions/checkout@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 341,
+        "p90": 369,
+        "min": 328,
+        "max": 369
+      },
+      "Run actions/checkout@v5": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "C++ ODBC database integration (oracle) / oracle L1 and above": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Install C++ dependencies": {
+        "n": 5,
+        "median": 10,
+        "p90": 33,
+        "min": 8,
+        "max": 33
+      },
+      "Post Run actions/checkout@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run ODBC integration tests": {
+        "n": 5,
+        "median": 329,
+        "p90": 335,
+        "min": 246,
+        "max": 335
+      },
+      "Run actions/checkout@v5": {
+        "n": 5,
+        "median": 2,
+        "p90": 6,
+        "min": 2,
+        "max": 6
+      },
+      "Run actions/setup-java@v5": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Save ODBC test reports and server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "CockroachDB Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 4.0,
+        "p90": 8,
+        "min": 2,
+        "max": 8
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 5.5,
+        "p90": 10,
+        "min": 4,
+        "max": 12
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 1,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 2.5,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 1.5,
+        "p90": 3,
+        "min": 1,
+        "max": 5
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Start CockroachDB": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 11,
+        "min": 8,
+        "max": 13
+      },
+      "Start OJP Server container": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 10.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Test (ojp-jdbc-driver) with CockroachDB enabled": {
+        "n": 20,
+        "median": 76.0,
+        "p90": 92,
+        "min": 47,
+        "max": 102
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "DB2 Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 4.0,
+        "p90": 7,
+        "min": 1,
+        "max": 20
+      },
+      "Generate DB2 mTLS test certificates": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 11,
+        "min": 4,
+        "max": 13
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Reject DB2 clients with untrusted certificates": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Reject DB2 clients without a certificate": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Restart DB2 affinity server": {
+        "n": 5,
+        "median": 12,
+        "p90": 12,
+        "min": 12,
+        "max": 12
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 2.5,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 9
+      },
+      "Show DB2 mTLS OJP server logs and clean up": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start DB2": {
+        "n": 20,
+        "median": 188.5,
+        "p90": 201,
+        "min": 156,
+        "max": 204
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 11.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Start OJP Server container with DB2 driver from ojp-server/ojp-libs": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Start two DB2 mTLS OJP servers": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 4,
+        "max": 5
+      },
+      "Test (ojp-jdbc-driver) with DB2 enabled": {
+        "n": 20,
+        "median": 80.0,
+        "p90": 90,
+        "min": 60,
+        "max": 100
+      },
+      "Verify DB2 JDBC, XA, affinity, and multinode behavior over mTLS": {
+        "n": 5,
+        "median": 10,
+        "p90": 11,
+        "min": 8,
+        "max": 11
+      },
+      "Verify DB2 recovery after the first server returns": {
+        "n": 5,
+        "median": 16,
+        "p90": 17,
+        "min": 16,
+        "max": 17
+      },
+      "Verify DB2 recovery after the second server returns": {
+        "n": 5,
+        "median": 17,
+        "p90": 17,
+        "min": 15,
+        "max": 17
+      },
+      "Verify DB2 stateless failover while one server is unavailable": {
+        "n": 5,
+        "median": 14,
+        "p90": 15,
+        "min": 14,
+        "max": 15
+      },
+      "Verify DB2 stateless failover while the second server is unavailable": {
+        "n": 5,
+        "median": 14,
+        "p90": 14,
+        "min": 14,
+        "max": 14
+      },
+      "Verify DB2 sticky-session failure does not reroute": {
+        "n": 5,
+        "median": 5,
+        "p90": 5,
+        "min": 4,
+        "max": 5
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "JDBC PostgreSQL mTLS Integration Test": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Generate test certificates": {
+        "n": 5,
+        "median": 6,
+        "p90": 6,
+        "min": 4,
+        "max": 6
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Load OJP Server image": {
+        "n": 5,
+        "median": 4,
+        "p90": 21,
+        "min": 2,
+        "max": 21
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Reject clients without a certificate": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Reject untrusted client certificates": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 3,
+        "max": 5
+      },
+      "Restore shared JDBC build": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Save mTLS test logs": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start PostgreSQL with XA support": {
+        "n": 5,
+        "median": 10,
+        "p90": 11,
+        "min": 8,
+        "max": 11
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Upload mTLS server logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Verify mTLS JDBC, session, and XA behavior": {
+        "n": 5,
+        "median": 26,
+        "p90": 44,
+        "min": 17,
+        "max": 44
+      }
+    },
+    "JDBC mariadb mTLS Integration Test": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server image": {
+        "n": 5,
+        "median": 3,
+        "p90": 9,
+        "min": 2,
+        "max": 9
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Load OJP image and generate test certificates": {
+        "n": 5,
+        "median": 6,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Reject clients without a certificate": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Reject untrusted client certificates": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Restore shared JDBC build": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Save JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Start database and configure XA": {
+        "n": 5,
+        "median": 8,
+        "p90": 12,
+        "min": 8,
+        "max": 12
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 5,
+        "p90": 6,
+        "min": 4,
+        "max": 6
+      },
+      "Upload JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Verify JDBC and XA over mTLS": {
+        "n": 5,
+        "median": 29,
+        "p90": 39,
+        "min": 17,
+        "max": 39
+      }
+    },
+    "JDBC mysql mTLS Integration Test": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server image": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Load OJP image and generate test certificates": {
+        "n": 5,
+        "median": 7,
+        "p90": 12,
+        "min": 4,
+        "max": 12
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Reject clients without a certificate": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Reject untrusted client certificates": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 3,
+        "max": 5
+      },
+      "Restore shared JDBC build": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Save JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start database and configure XA": {
+        "n": 5,
+        "median": 28,
+        "p90": 72,
+        "min": 17,
+        "max": 72
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 5,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Upload JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Verify JDBC and XA over mTLS": {
+        "n": 5,
+        "median": 20,
+        "p90": 44,
+        "min": 15,
+        "max": 44
+      }
+    },
+    "JDBC oracle mTLS Integration Test": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server image": {
+        "n": 5,
+        "median": 3,
+        "p90": 7,
+        "min": 2,
+        "max": 7
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Load OJP image and generate test certificates": {
+        "n": 5,
+        "median": 7,
+        "p90": 9,
+        "min": 6,
+        "max": 9
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Reject clients without a certificate": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Reject untrusted client certificates": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Restore shared JDBC build": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Save JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start database and configure XA": {
+        "n": 5,
+        "median": 83,
+        "p90": 99,
+        "min": 83,
+        "max": 99
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 8,
+        "p90": 10,
+        "min": 7,
+        "max": 10
+      },
+      "Upload JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Verify JDBC and XA over mTLS": {
+        "n": 5,
+        "median": 29,
+        "p90": 46,
+        "min": 14,
+        "max": 46
+      }
+    },
+    "JDBC sqlserver mTLS Integration Test": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server image": {
+        "n": 5,
+        "median": 4,
+        "p90": 9,
+        "min": 2,
+        "max": 9
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 6,
+        "min": 2,
+        "max": 6
+      },
+      "Load OJP image and generate test certificates": {
+        "n": 5,
+        "median": 7,
+        "p90": 8,
+        "min": 6,
+        "max": 8
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Reject clients without a certificate": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 3,
+        "max": 5
+      },
+      "Reject untrusted client certificates": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Restore shared JDBC build": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Save JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start database and configure XA": {
+        "n": 5,
+        "median": 22,
+        "p90": 1568,
+        "min": 18,
+        "max": 1568
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 5,
+        "p90": 7,
+        "min": 4,
+        "max": 7
+      },
+      "Upload JDBC L10 logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Verify JDBC and XA over mTLS": {
+        "n": 5,
+        "median": 40,
+        "p90": 46,
+        "min": 31,
+        "max": 46
+      }
+    },
+    "Main CI Result": {
+      "Check all selected suite results": {
+        "n": 5,
+        "median": 0,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "MariaDB Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 4.0,
+        "p90": 8,
+        "min": 1,
+        "max": 13
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 13,
+        "min": 4,
+        "max": 36
+      },
+      "Initialize containers": {
+        "n": 20,
+        "median": 21.5,
+        "p90": 25,
+        "min": 18,
+        "max": 30
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 10
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 0,
+        "max": 35
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 11.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Stop containers": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Test (ojp-jdbc-driver) with MariaDB enabled": {
+        "n": 20,
+        "median": 48.5,
+        "p90": 54,
+        "min": 24,
+        "max": 56
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "Multinode Integration Test": {
+      "Check PostgreSQL connections after killing Server 1": {
+        "n": 25,
+        "median": 16,
+        "p90": 17,
+        "min": 12,
+        "max": 19
+      },
+      "Check PostgreSQL connections after killing Server 2": {
+        "n": 25,
+        "median": 19,
+        "p90": 35,
+        "min": 18,
+        "max": 35
+      },
+      "Check PostgreSQL connections after restarting Server 1": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Check PostgreSQL connections after restarting Server 2": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Check PostgreSQL connections during test": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Cleanup": {
+        "n": 25,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Complete job": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Create temp directory for test logs": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 25,
+        "median": 3,
+        "p90": 7,
+        "min": 1,
+        "max": 9
+      },
+      "Git checkout": {
+        "n": 25,
+        "median": 5,
+        "p90": 8,
+        "min": 4,
+        "max": 10
+      },
+      "Kill OJP Server 1": {
+        "n": 25,
+        "median": 11,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Kill OJP Server 2": {
+        "n": 25,
+        "median": 10,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Load OJP Server Docker image": {
+        "n": 25,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restart OJP Server 1": {
+        "n": 25,
+        "median": 10,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Restart OJP Server 2": {
+        "n": 25,
+        "median": 10,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Restore shared JDBC build": {
+        "n": 25,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 11
+      },
+      "Set up JDK 25 for build": {
+        "n": 25,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 25,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Show MultinodeIntegrationTest log": {
+        "n": 25,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Show OJP Server 1 log": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Show OJP Server 2 log": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Signal MultinodeIntegrationTest keepalive to stop": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Start MultinodeIntegrationTest with nohup": {
+        "n": 25,
+        "median": 155,
+        "p90": 175,
+        "min": 140,
+        "max": 195
+      },
+      "Start OJP Server 1 on port 10591": {
+        "n": 25,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Start OJP Server 2 on port 10592": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Start Postgres": {
+        "n": 25,
+        "median": 10,
+        "p90": 13,
+        "min": 8,
+        "max": 24
+      },
+      "Verify test results": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Wait for MultinodeIntegrationTest to complete": {
+        "n": 25,
+        "median": 10,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      },
+      "Wait for OJP servers to start": {
+        "n": 25,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      }
+    },
+    "Multinode XA Integration Test": {
+      "Check PostgreSQL connections after killing Server 1": {
+        "n": 25,
+        "median": 8,
+        "p90": 10,
+        "min": 6,
+        "max": 11
+      },
+      "Check PostgreSQL connections after killing Server 2": {
+        "n": 25,
+        "median": 13,
+        "p90": 19,
+        "min": 8,
+        "max": 19
+      },
+      "Check PostgreSQL connections after restarting Server 1": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Check PostgreSQL connections after restarting Server 2": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Check PostgreSQL connections during XA test": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Cleanup": {
+        "n": 25,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Complete job": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Create temp directory for test logs": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Download OJP Server Docker image": {
+        "n": 25,
+        "median": 3,
+        "p90": 7,
+        "min": 1,
+        "max": 11
+      },
+      "Git checkout": {
+        "n": 25,
+        "median": 5,
+        "p90": 9,
+        "min": 4,
+        "max": 10
+      },
+      "Kill OJP Server 1": {
+        "n": 25,
+        "median": 5,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Kill OJP Server 2": {
+        "n": 25,
+        "median": 5,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Load OJP Server Docker image": {
+        "n": 25,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 3
+      },
+      "Post Git checkout": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restart OJP Server 1": {
+        "n": 25,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Restart OJP Server 2": {
+        "n": 25,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Restore shared JDBC build": {
+        "n": 25,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for build": {
+        "n": 25,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 25,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Show MultinodeXAIntegrationTest log": {
+        "n": 25,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Show OJP Server 1 log": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Show OJP Server 2 log": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Signal MultinodeXAIntegrationTest keepalive to stop": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Start MultinodeXAIntegrationTest with nohup": {
+        "n": 25,
+        "median": 86,
+        "p90": 100,
+        "min": 75,
+        "max": 105
+      },
+      "Start OJP Server 1 on port 10591": {
+        "n": 25,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Start OJP Server 2 on port 10592": {
+        "n": 25,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start Postgres": {
+        "n": 25,
+        "median": 10,
+        "p90": 13,
+        "min": 7,
+        "max": 14
+      },
+      "Verify test results": {
+        "n": 25,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Wait for MultinodeXAIntegrationTest to complete": {
+        "n": 25,
+        "median": 10,
+        "p90": 10,
+        "min": 10,
+        "max": 11
+      },
+      "Wait for OJP servers to start": {
+        "n": 25,
+        "median": 3,
+        "p90": 3,
+        "min": 2,
+        "max": 4
+      }
+    },
+    "MySQL Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 7,
+        "min": 2,
+        "max": 10
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 8,
+        "min": 4,
+        "max": 11
+      },
+      "Grant MySQL XA recovery permission": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Initialize containers": {
+        "n": 20,
+        "median": 25.0,
+        "p90": 27,
+        "min": 21,
+        "max": 30
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 10
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 4,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 10,
+        "min": 1,
+        "max": 10
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 10.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Stop containers": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Test (ojp-jdbc-driver) with MySQL enabled": {
+        "n": 20,
+        "median": 47.0,
+        "p90": 55,
+        "min": 24,
+        "max": 64
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "Oracle Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 4.0,
+        "p90": 6,
+        "min": 1,
+        "max": 11
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 10,
+        "min": 4,
+        "max": 18
+      },
+      "Grant XA permissions to Oracle test user": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Initialize containers": {
+        "n": 20,
+        "median": 89.0,
+        "p90": 102,
+        "min": 72,
+        "max": 106
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.5,
+        "p90": 2,
+        "min": 1,
+        "max": 3
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 4,
+        "min": 1,
+        "max": 6
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 11.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Start OJP Server container with Oracle driver from ojp-server/ojp-libs": {
+        "n": 20,
+        "median": 3.5,
+        "p90": 6,
+        "min": 0,
+        "max": 7
+      },
+      "Stop containers": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Test (ojp-jdbc-driver) with Oracle enabled": {
+        "n": 20,
+        "median": 933.0,
+        "p90": 1095,
+        "min": 672,
+        "max": 1143
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 11
+      }
+    },
+    "PostgreSQL Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 3.5,
+        "p90": 5,
+        "min": 1,
+        "max": 10
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 6.0,
+        "p90": 7,
+        "min": 4,
+        "max": 9
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 5
+      },
+      "Run SQL Enhancer Integration Test": {
+        "n": 20,
+        "median": 2.5,
+        "p90": 3,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 3.0,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 2,
+        "min": 1,
+        "max": 3
+      },
+      "Show multinode budget server logs": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container": {
+        "n": 20,
+        "median": 1.0,
+        "p90": 2,
+        "min": 0,
+        "max": 3
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 11.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Start OJP Server container (SQL enhancer on port 10593)": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container for XA budget test": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start Postgres": {
+        "n": 20,
+        "median": 10.5,
+        "p90": 14,
+        "min": 7,
+        "max": 14
+      },
+      "Start three OJP servers for multinode budget test": {
+        "n": 5,
+        "median": 11,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Stop one multinode budget server": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Test (ojp-jdbc-driver) with PostgreSQL enabled": {
+        "n": 20,
+        "median": 175.5,
+        "p90": 199,
+        "min": 150,
+        "max": 210
+      },
+      "Verify multinode budget is redistributed after server failure": {
+        "n": 5,
+        "median": 29,
+        "p90": 29,
+        "min": 29,
+        "max": 29
+      },
+      "Verify multinode budget with three healthy servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 8,
+        "min": 6,
+        "max": 8
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 11
+      }
+    },
+    "Python DB-API Tests against H2": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 170,
+        "p90": 226,
+        "min": 152,
+        "max": 226
+      },
+      "Check Python protobuf generation": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 17,
+        "p90": 20,
+        "min": 15,
+        "max": 20
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 8,
+        "p90": 10,
+        "min": 4,
+        "max": 10
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Restore JDBC driver cache": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restore JDBC driver cache": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      },
+      "Run Python H2 mTLS tests": {
+        "n": 5,
+        "median": 7,
+        "p90": 10,
+        "min": 6,
+        "max": 10
+      },
+      "Run Python H2 multinode tests": {
+        "n": 5,
+        "median": 13,
+        "p90": 18,
+        "min": 12,
+        "max": 18
+      },
+      "Run all Python unit and H2 integration tests": {
+        "n": 5,
+        "median": 12,
+        "p90": 21,
+        "min": 11,
+        "max": 21
+      },
+      "Save Python test results and server log": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Start OJP server": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start second OJP server for Python multinode tests": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Stop OJP server": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Verify Python client detects recovered OJP node": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Verify Python client selects a healthy node after failure": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      }
+    },
+    "Python DB-API Tests against PostgreSQL": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 149,
+        "p90": 159,
+        "min": 76,
+        "max": 159
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 17,
+        "p90": 20,
+        "min": 13,
+        "max": 20
+      },
+      "Generate PostgreSQL mTLS certificates": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 2,
+        "max": 2
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 5,
+        "p90": 9,
+        "min": 4,
+        "max": 9
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Run PostgreSQL DB-API L10 suite and certificate checks over mTLS": {
+        "n": 5,
+        "median": 20,
+        "p90": 23,
+        "min": 18,
+        "max": 23
+      },
+      "Run Python L1 tests with H2 and PostgreSQL in one CSV": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run Python PostgreSQL integration tests": {
+        "n": 5,
+        "median": 11,
+        "p90": 14,
+        "min": 9,
+        "max": 14
+      },
+      "Save PostgreSQL test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start OJP server": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start PostgreSQL": {
+        "n": 5,
+        "median": 11,
+        "p90": 12,
+        "min": 10,
+        "max": 12
+      },
+      "Start two PostgreSQL-backed mTLS OJP servers": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Verify Python client detects recovered PostgreSQL mTLS node": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 3,
+        "max": 4
+      },
+      "Verify Python client selects the healthy PostgreSQL mTLS node": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      }
+    },
+    "Python DB-API Tests against cockroachdb": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 82,
+        "p90": 141,
+        "min": 51,
+        "max": 141
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 15,
+        "p90": 17,
+        "min": 10,
+        "max": 17
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 5,
+        "p90": 11,
+        "min": 4,
+        "max": 11
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 9,
+        "p90": 10,
+        "min": 7,
+        "max": 10
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 19,
+        "p90": 23,
+        "min": 14,
+        "max": 23
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 7,
+        "min": 4,
+        "max": 7
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "Python DB-API Tests against db2": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 116,
+        "p90": 158,
+        "min": 71,
+        "max": 158
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 17,
+        "p90": 24,
+        "min": 14,
+        "max": 24
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 5,
+        "p90": 7,
+        "min": 4,
+        "max": 7
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 100,
+        "p90": 109,
+        "min": 92,
+        "max": 109
+      },
+      "Run Python database L10 suite over mTLS": {
+        "n": 5,
+        "median": 21,
+        "p90": 24,
+        "min": 19,
+        "max": 24
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 15,
+        "p90": 21,
+        "min": 11,
+        "max": 21
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 5,
+        "p90": 7,
+        "min": 5,
+        "max": 7
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "Python DB-API Tests against mariadb": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 95,
+        "p90": 144,
+        "min": 68,
+        "max": 144
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 16,
+        "p90": 19,
+        "min": 14,
+        "max": 19
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Initialize containers": {
+        "n": 5,
+        "median": 20,
+        "p90": 25,
+        "min": 19,
+        "max": 25
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 7,
+        "p90": 9,
+        "min": 5,
+        "max": 9
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Run Python database L10 suite over mTLS": {
+        "n": 5,
+        "median": 22,
+        "p90": 23,
+        "min": 19,
+        "max": 23
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 19,
+        "p90": 19,
+        "min": 13,
+        "max": 19
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 8,
+        "min": 4,
+        "max": 8
+      },
+      "Stop containers": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "Python DB-API Tests against mysql": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 146,
+        "p90": 160,
+        "min": 77,
+        "max": 160
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 16,
+        "p90": 17,
+        "min": 14,
+        "max": 17
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Initialize containers": {
+        "n": 5,
+        "median": 26,
+        "p90": 30,
+        "min": 24,
+        "max": 30
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 6,
+        "p90": 9,
+        "min": 5,
+        "max": 9
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run Python database L10 suite over mTLS": {
+        "n": 5,
+        "median": 21,
+        "p90": 25,
+        "min": 15,
+        "max": 25
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 16,
+        "p90": 22,
+        "min": 14,
+        "max": 22
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 5,
+        "p90": 7,
+        "min": 4,
+        "max": 7
+      },
+      "Stop containers": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "Python DB-API Tests against oracle": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 87,
+        "p90": 123,
+        "min": 63,
+        "max": 123
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 16,
+        "p90": 20,
+        "min": 15,
+        "max": 20
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Initialize containers": {
+        "n": 5,
+        "median": 92,
+        "p90": 110,
+        "min": 88,
+        "max": 110
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 5,
+        "p90": 5,
+        "min": 4,
+        "max": 5
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run Python database L10 suite over mTLS": {
+        "n": 5,
+        "median": 25,
+        "p90": 26,
+        "min": 24,
+        "max": 26
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 20,
+        "p90": 23,
+        "min": 18,
+        "max": 23
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 7,
+        "min": 5,
+        "max": 7
+      },
+      "Stop containers": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "Python DB-API Tests against sqlserver": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 112,
+        "p90": 164,
+        "min": 63,
+        "max": 164
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download JDBC drivers": {
+        "n": 5,
+        "median": 19,
+        "p90": 28,
+        "min": 15,
+        "max": 28
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Install Python client": {
+        "n": 5,
+        "median": 6,
+        "p90": 9,
+        "min": 5,
+        "max": 9
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up Java 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Prepare database": {
+        "n": 5,
+        "median": 19,
+        "p90": 22,
+        "min": 15,
+        "max": 22
+      },
+      "Run Python database L10 suite over mTLS": {
+        "n": 5,
+        "median": 21,
+        "p90": 25,
+        "min": 20,
+        "max": 25
+      },
+      "Run Python database integration tests": {
+        "n": 5,
+        "median": 21,
+        "p90": 23,
+        "min": 16,
+        "max": 23
+      },
+      "Run Python database mTLS authentication tests": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Save Python database test logs": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Set up Java 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up Python": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Start two OJP servers": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Start two mTLS OJP servers": {
+        "n": 5,
+        "median": 6,
+        "p90": 9,
+        "min": 5,
+        "max": 9
+      },
+      "Stop test services": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "Resolve OJP image tag": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Resolve version": {
+        "n": 5,
+        "median": 6,
+        "p90": 16,
+        "min": 4,
+        "max": 16
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 1,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "Ruby DBI Client Tests (H2)": {
+      "Build OJP server": {
+        "n": 5,
+        "median": 85,
+        "p90": 144,
+        "min": 68,
+        "max": 144
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download open source JDBC drivers": {
+        "n": 5,
+        "median": 38,
+        "p90": 60,
+        "min": 29,
+        "max": 60
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 5,
+        "p90": 6,
+        "min": 5,
+        "max": 6
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Restore JDBC driver cache": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Restore JDBC driver cache": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Run all Ruby DBI unit and H2 integration tests": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Save Ruby H2 test report and server log": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 2,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Set up Ruby": {
+        "n": 5,
+        "median": 5,
+        "p90": 7,
+        "min": 5,
+        "max": 7
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      },
+      "Show OJP server log": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Start OJP server": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Verify generated Ruby protocol bindings": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 2,
+        "max": 4
+      },
+      "Wait for OJP server": {
+        "n": 5,
+        "median": 2,
+        "p90": 2,
+        "min": 1,
+        "max": 2
+      }
+    },
+    "SQL Server Integration Tests": {
+      "Complete job": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 40,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Download OJP Server Docker image": {
+        "n": 20,
+        "median": 3.5,
+        "p90": 8,
+        "min": 1,
+        "max": 18
+      },
+      "Git checkout": {
+        "n": 20,
+        "median": 5.5,
+        "p90": 9,
+        "min": 4,
+        "max": 33
+      },
+      "Load OJP Server Docker image": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Post Git checkout": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 0,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Post Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for build": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Restore shared JDBC build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 4,
+        "min": 1,
+        "max": 5
+      },
+      "Run SQL Server Integration Tests": {
+        "n": 20,
+        "median": 91.5,
+        "p90": 100,
+        "min": 69,
+        "max": 1188
+      },
+      "Set up JDK 11 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 5,
+        "min": 1,
+        "max": 5
+      },
+      "Set up JDK 17 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 21 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 2,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up JDK 25 for build": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 5,
+        "min": 1,
+        "max": 11
+      },
+      "Set up JDK 25 for ojp-jdbc-driver": {
+        "n": 5,
+        "median": 4,
+        "p90": 5,
+        "min": 0,
+        "max": 5
+      },
+      "Set up job": {
+        "n": 20,
+        "median": 1.5,
+        "p90": 3,
+        "min": 1,
+        "max": 30
+      },
+      "Show ojp-server.log": {
+        "n": 20,
+        "median": 0.0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Start OJP Server container (LOB release on port 10598)": {
+        "n": 8,
+        "median": 10.0,
+        "p90": 11,
+        "min": 10,
+        "max": 11
+      },
+      "Start OJP Server container with SQL Server driver from ojp-server/ojp-libs": {
+        "n": 20,
+        "median": 2.0,
+        "p90": 3,
+        "min": 0,
+        "max": 4
+      },
+      "Wait for ojp-server to start": {
+        "n": 20,
+        "median": 10.0,
+        "p90": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "Selected H2 Integration Tests Passed": {
+      "Check selected H2 integration results": {
+        "n": 5,
+        "median": 1,
+        "p90": 4,
+        "min": 0,
+        "max": 4
+      },
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "Verify selected Java modules": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Configure Maven mirror for trusted code": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Git checkout": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 1,
+        "max": 3
+      },
+      "Install selected reactor and dependencies": {
+        "n": 5,
+        "median": 202,
+        "p90": 222,
+        "min": 84,
+        "max": 222
+      },
+      "Post Git checkout": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Post Set up JDK 25": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Set up JDK 25": {
+        "n": 5,
+        "median": 3,
+        "p90": 4,
+        "min": 1,
+        "max": 4
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Test Maven mirror configuration": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Upload OJP Server JAR": {
+        "n": 5,
+        "median": 3,
+        "p90": 3,
+        "min": 2,
+        "max": 3
+      },
+      "Verify selected modules only": {
+        "n": 5,
+        "median": 116,
+        "p90": 122,
+        "min": 87,
+        "max": 122
+      }
+    },
+    "detect-changes / select": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Select suites and explain selection": {
+        "n": 5,
+        "median": 0,
+        "p90": 3,
+        "min": 0,
+        "max": 3
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 2,
+        "min": 0,
+        "max": 2
+      }
+    },
+    "notify-integration": {
+      "Complete job": {
+        "n": 5,
+        "median": 0,
+        "p90": 0,
+        "min": 0,
+        "max": 0
+      },
+      "Set up job": {
+        "n": 5,
+        "median": 1,
+        "p90": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Trigger OJP Framework Integration Repo Workflow": {
+        "n": 5,
+        "median": 0,
+        "p90": 1,
+        "min": 0,
+        "max": 1
+      }
+    }
+  },
+  "artifacts": {
+    "50404481376": [
+      {
+        "name": "python-sqlserver-test-results",
+        "bytes": 58416,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-mariadb-mysql-l1-l10-test-results",
+        "bytes": 50564,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-postgresql-l1-l10-test-results",
+        "bytes": 32957,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-oracle-test-results",
+        "bytes": 25435,
+        "expired": false
+      },
+      {
+        "name": "python-mysql-test-results",
+        "bytes": 57675,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-cockroachdb-test-results",
+        "bytes": 15558,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mariadb-logs",
+        "bytes": 13352,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~ILP547.dockerbuild",
+        "bytes": 31969,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-sqlserver-l1-l10-test-results",
+        "bytes": 32947,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mysql-logs",
+        "bytes": 12685,
+        "expired": false
+      },
+      {
+        "name": "python-mariadb-test-results",
+        "bytes": 57348,
+        "expired": false
+      },
+      {
+        "name": "python-cockroachdb-test-results",
+        "bytes": 31496,
+        "expired": false
+      },
+      {
+        "name": "dotnet-h2-l1-test-results",
+        "bytes": 7070,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-db2-test-results",
+        "bytes": 26083,
+        "expired": false
+      },
+      {
+        "name": "python-postgres-test-results",
+        "bytes": 52716,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-oracle-logs",
+        "bytes": 13253,
+        "expired": false
+      },
+      {
+        "name": "python-oracle-test-results",
+        "bytes": 58364,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-h2-l1-l9-test-results",
+        "bytes": 26174,
+        "expired": false
+      },
+      {
+        "name": "python-db2-test-results",
+        "bytes": 56842,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-sqlserver-logs",
+        "bytes": 16130,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~0GHKX7.dockerbuild",
+        "bytes": 43605,
+        "expired": false
+      },
+      {
+        "name": "jdbc-mtls-test-logs",
+        "bytes": 12716,
+        "expired": false
+      },
+      {
+        "name": "python-h2-l1-test-results",
+        "bytes": 88259,
+        "expired": false
+      },
+      {
+        "name": "ruby-h2-l1-test-results",
+        "bytes": 5329,
+        "expired": false
+      }
+    ],
+    "50687684203": [
+      {
+        "name": "cpp-odbc-db2-test-results",
+        "bytes": 25940,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-mariadb-mysql-l1-l10-test-results",
+        "bytes": 49922,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mariadb-logs",
+        "bytes": 13421,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-postgresql-l1-l10-test-results",
+        "bytes": 33038,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mysql-logs",
+        "bytes": 12730,
+        "expired": false
+      },
+      {
+        "name": "python-oracle-test-results",
+        "bytes": 58183,
+        "expired": false
+      },
+      {
+        "name": "python-db2-test-results",
+        "bytes": 56678,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-oracle-test-results",
+        "bytes": 25537,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-21",
+        "bytes": 32358564,
+        "expired": false
+      },
+      {
+        "name": "python-postgres-test-results",
+        "bytes": 51517,
+        "expired": false
+      },
+      {
+        "name": "python-sqlserver-test-results",
+        "bytes": 58944,
+        "expired": false
+      },
+      {
+        "name": "dotnet-h2-l1-test-results",
+        "bytes": 7041,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-h2-l1-l9-test-results",
+        "bytes": 26178,
+        "expired": false
+      },
+      {
+        "name": "ruby-h2-l1-test-results",
+        "bytes": 5286,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-25",
+        "bytes": 32470681,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-sqlserver-l1-l10-test-results",
+        "bytes": 32505,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-cockroachdb-test-results",
+        "bytes": 15498,
+        "expired": false
+      },
+      {
+        "name": "python-mysql-test-results",
+        "bytes": 57861,
+        "expired": false
+      },
+      {
+        "name": "jdbc-mtls-test-logs",
+        "bytes": 12820,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-11",
+        "bytes": 33306872,
+        "expired": false
+      },
+      {
+        "name": "python-h2-l1-test-results",
+        "bytes": 89115,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-oracle-logs",
+        "bytes": 13139,
+        "expired": false
+      },
+      {
+        "name": "python-cockroachdb-test-results",
+        "bytes": 31607,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-sqlserver-logs",
+        "bytes": 16134,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~O7AW2I.dockerbuild",
+        "bytes": 45655,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-jar",
+        "bytes": 47108036,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-image",
+        "bytes": 112119450,
+        "expired": false
+      },
+      {
+        "name": "python-mariadb-test-results",
+        "bytes": 57457,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-17",
+        "bytes": 32294735,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-full-image",
+        "bytes": 163355300,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~WZRZXQ.dockerbuild",
+        "bytes": 33723,
+        "expired": false
+      }
+    ],
+    "50637098614": [
+      {
+        "name": "python-mariadb-test-results",
+        "bytes": 57162,
+        "expired": false
+      },
+      {
+        "name": "python-oracle-test-results",
+        "bytes": 58110,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mariadb-logs",
+        "bytes": 13383,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-oracle-logs",
+        "bytes": 13383,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-mariadb-mysql-l1-l10-test-results",
+        "bytes": 50480,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-sqlserver-logs",
+        "bytes": 16161,
+        "expired": false
+      },
+      {
+        "name": "python-mysql-test-results",
+        "bytes": 57633,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-cockroachdb-test-results",
+        "bytes": 15352,
+        "expired": false
+      },
+      {
+        "name": "python-sqlserver-test-results",
+        "bytes": 58380,
+        "expired": false
+      },
+      {
+        "name": "python-postgres-test-results",
+        "bytes": 52687,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mariadb-logs",
+        "bytes": 6282,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-postgresql-l1-l10-test-results",
+        "bytes": 33333,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-sqlserver-l1-l10-test-results",
+        "bytes": 32741,
+        "expired": false
+      },
+      {
+        "name": "python-cockroachdb-test-results",
+        "bytes": 31542,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-full-image",
+        "bytes": 163356324,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-image",
+        "bytes": 112120474,
+        "expired": false
+      },
+      {
+        "name": "jdbc-mtls-test-logs",
+        "bytes": 12723,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-db2-test-results",
+        "bytes": 26182,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~M3Q5ZQ.dockerbuild",
+        "bytes": 45011,
+        "expired": false
+      },
+      {
+        "name": "ojp-server-jar",
+        "bytes": 47108696,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-oracle-test-results",
+        "bytes": 25390,
+        "expired": false
+      },
+      {
+        "name": "python-db2-test-results",
+        "bytes": 56799,
+        "expired": false
+      },
+      {
+        "name": "jdbc-l10-mysql-logs",
+        "bytes": 12702,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-11",
+        "bytes": 33302773,
+        "expired": false
+      },
+      {
+        "name": "Open-J-Proxy~ojp~QHUI54.dockerbuild",
+        "bytes": 34161,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-17",
+        "bytes": 32296164,
+        "expired": false
+      },
+      {
+        "name": "dotnet-h2-l1-test-results",
+        "bytes": 7040,
+        "expired": false
+      },
+      {
+        "name": "cpp-odbc-h2-l1-l9-test-results",
+        "bytes": 26111,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-21",
+        "bytes": 32358963,
+        "expired": false
+      },
+      {
+        "name": "ojp-jdbc-build-java-25",
+        "bytes": 32469034,
+        "expired": false
+      },
+      {
+        "name": "ruby-h2-l1-test-results",
+        "bytes": 5303,
+        "expired": false
+      },
+      {
+        "name": "python-h2-l1-test-results",
+        "bytes": 88400,
+        "expired": false
+      }
+    ]
+  },
+  "cache_metadata": {
+    "total_count": 108,
+    "actions_caches": [
+      {
+        "id": 10549342888,
+        "ref": "refs/heads/main",
+        "key": "node-cache-Linux-x64-npm-7b9bca2b94a8cb97c1ab1be16c0e24ee9559c2bff1be569dcb10f7751582c2ef",
+        "version": "04d00cc68e25ee34fd8b04095d0a46a28244d98af53e6925e47ed311d487b1d6",
+        "last_accessed_at": "2026-12-20T23:16:39.823476Z",
+        "created_at": "2026-11-15T09:23:37.177526Z",
+        "size_in_bytes": 13096142
+      },
+      {
+        "id": 8724289613,
+        "ref": "refs/heads/main",
+        "key": "setup-java-Linux-x64-maven-wrapper-d41c0157ef3422743c8f6f5a0384ae0e879ad54af151309fdc008cf6bac9cbad",
+        "version": "913457f1d4add0c91877173349a26c342262a64ea5b569d5e2d1290362da5d09",
+        "last_accessed_at": "2026-12-20T23:16:33.645983Z",
+        "created_at": "2026-10-09T10:26:59.845278Z",
+        "size_in_bytes": 9124655
+      },
+      {
+        "id": 12063855184,
+        "ref": "refs/heads/main",
+        "key": "setup-java-Linux-x64-maven-fb91932813526f9b7c3fb39d047b058b0617d9b59e257a7d7b302af4fd6228bd",
+        "version": "3d88543681947283edf8997cb89a71c1522b2e39bc75c36ae780bd628eb8559d",
+        "last_accessed_at": "2026-12-20T23:16:31.386339Z",
+        "created_at": "2026-12-13T20:46:25.464537Z",
+        "size_in_bytes": 3644163
+      }
+    ]
+  }
+}

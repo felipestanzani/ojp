@@ -1,0 +1,5119 @@
+{
+  "ci-test-selection.yml": {
+    "name": "Select affected CI suites",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "inputs": {
+          "full-suite": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "outputs": {
+          "full": {
+            "value": "${{ jobs.select.outputs.full }}"
+          },
+          "java": {
+            "value": "${{ jobs.select.outputs.java }}"
+          },
+          "java_build": {
+            "value": "${{ jobs.select.outputs.java_build }}"
+          },
+          "java_modules": {
+            "value": "${{ jobs.select.outputs.java_modules }}"
+          },
+          "dotnet": {
+            "value": "${{ jobs.select.outputs.dotnet }}"
+          },
+          "ruby": {
+            "value": "${{ jobs.select.outputs.ruby }}"
+          },
+          "python": {
+            "value": "${{ jobs.select.outputs.python }}"
+          },
+          "cpp": {
+            "value": "${{ jobs.select.outputs.cpp }}"
+          },
+          "dart": {
+            "value": "${{ jobs.select.outputs.dart }}"
+          },
+          "go": {
+            "value": "${{ jobs.select.outputs.go }}"
+          },
+          "php": {
+            "value": "${{ jobs.select.outputs.php }}"
+          },
+          "node": {
+            "value": "${{ jobs.select.outputs.node }}"
+          },
+          "node_typeorm": {
+            "value": "${{ jobs.select.outputs.node_typeorm }}"
+          },
+          "framework": {
+            "value": "${{ jobs.select.outputs.framework }}"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "select": {
+        "runs-on": "ubuntu-latest",
+        "source_line": 43,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "if": "github.event_name == 'pull_request' && !inputs.full-suite",
+            "with": {
+              "ref": "${{ github.event.pull_request.head.sha }}",
+              "fetch-depth": 0,
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 2,
+            "name": "Find PR merge base",
+            "id": "base",
+            "if": "github.event_name == 'pull_request' && !inputs.full-suite",
+            "continue-on-error": true
+          },
+          {
+            "index": 3,
+            "name": "Match affected paths",
+            "id": "paths",
+            "if": "steps.base.outcome == 'success' && steps.base.outputs.sha != ''",
+            "continue-on-error": true,
+            "uses": "dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Select suites and explain selection",
+            "id": "select"
+          }
+        ]
+      }
+    }
+  },
+  "cpp-odbc-database-integration.yml": {
+    "name": "C++ ODBC database integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "secrets": {
+          "MAVEN_CACHE_USER": {
+            "required": false
+          },
+          "MAVEN_CACHE_TOKEN": {
+            "required": false
+          }
+        },
+        "inputs": {
+          "database": {
+            "required": true,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "integration": {
+        "name": "${{ inputs.database }} L1 and above",
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 90,
+        "source_line": 19,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install C++ dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Run ODBC integration tests"
+          },
+          {
+            "index": 7,
+            "name": "Save ODBC test reports and server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "cpp-odbc-${{ inputs.database }}-test-results",
+              "path": "ojp-odbc-integration/target/odbc-results/",
+              "retention-days": 7
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dart-h2-l1.yml": {
+    "name": "Dart H2 L1 Integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "push": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "pull_request": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "workflow_dispatch": {
+        "inputs": {
+          "full_suite": {
+            "description": "Run the full CI suite",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "detect-changes": {
+        "uses": "./.github/workflows/ci-test-selection.yml",
+        "source_line": 28,
+        "steps": []
+      },
+      "dart-h2-l1-integration": {
+        "name": "Dart H2 L1 Integration",
+        "needs": "detect-changes",
+        "if": "needs.detect-changes.outputs.dart == 'true'",
+        "runs-on": "ubuntu-latest",
+        "source_line": 33,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Build and Install (ojp-grpc-commons)"
+          },
+          {
+            "index": 6,
+            "name": "Download open source JDBC drivers"
+          },
+          {
+            "index": 7,
+            "name": "Build (ojp-server)"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP server (background)"
+          },
+          {
+            "index": 9,
+            "name": "Wait for OJP server to start"
+          },
+          {
+            "index": 10,
+            "name": "Set up Dart",
+            "uses": "dart-lang/setup-dart@v1.8.1",
+            "with": {
+              "sdk": "3.13.5"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Check Dart formatting and analysis"
+          },
+          {
+            "index": 12,
+            "name": "Run Dart H2 L1 integration tests"
+          },
+          {
+            "index": 13,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          },
+          {
+            "index": 14,
+            "name": "Save Dart H2 L1 server log",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "dart-h2-l1-test-results",
+              "path": "/tmp/ojp-server.log",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "dart-ci-result": {
+        "name": "Dart CI Result",
+        "needs": [
+          "detect-changes",
+          "dart-h2-l1-integration"
+        ],
+        "if": "always()",
+        "runs-on": "ubuntu-latest",
+        "source_line": 127,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Verify selected suite result"
+          }
+        ]
+      }
+    }
+  },
+  "docker-build.yml": {
+    "name": "OJP Server Docker Image Build",
+    "on": {
+      "workflow_dispatch": {
+        "inputs": {
+          "tag": {
+            "description": "Docker image tag",
+            "required": true,
+            "default": "latest"
+          },
+          "repository": {
+            "description": "Repository name",
+            "required": true,
+            "default": "rrobetti"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "build-docker-image": {
+        "name": "Build Docker Image",
+        "runs-on": "ubuntu-latest",
+        "source_line": 17,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Protect stable aliases"
+          },
+          {
+            "index": 6,
+            "name": "Build fat JAR"
+          },
+          {
+            "index": 7,
+            "name": "Download open source JDBC drivers"
+          },
+          {
+            "index": 8,
+            "name": "Log in to Docker Hub"
+          },
+          {
+            "index": 9,
+            "name": "Build and validate Docker images"
+          }
+        ]
+      }
+    }
+  },
+  "go-h2.yml": {
+    "name": "Go H2 Integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "push": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "pull_request": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "workflow_dispatch": {
+        "inputs": {
+          "full_suite": {
+            "description": "Run the full CI suite",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "detect-changes": {
+        "uses": "./.github/workflows/ci-test-selection.yml",
+        "source_line": 32,
+        "steps": []
+      },
+      "go-h2-integration": {
+        "name": "Go H2 L1/L2/L3 Integration",
+        "needs": "detect-changes",
+        "if": "needs.detect-changes.outputs.go == 'true'",
+        "runs-on": "ubuntu-latest",
+        "source_line": 37,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Build and Install (ojp-grpc-commons)"
+          },
+          {
+            "index": 6,
+            "name": "Download open source JDBC drivers"
+          },
+          {
+            "index": 7,
+            "name": "Build (ojp-server)"
+          },
+          {
+            "index": 8,
+            "name": "Set up Go",
+            "uses": "actions/setup-go@v5",
+            "with": {
+              "go-version": "1.27.0"
+            }
+          },
+          {
+            "index": 9,
+            "name": "Check Go protobuf generation"
+          },
+          {
+            "index": 10,
+            "name": "Start OJP server (background)"
+          },
+          {
+            "index": 11,
+            "name": "Wait for OJP server to start"
+          },
+          {
+            "index": 12,
+            "name": "Run Go unit tests"
+          },
+          {
+            "index": 13,
+            "name": "Run Go H2 L1 integration tests"
+          },
+          {
+            "index": 14,
+            "name": "Run Go H2 L2 integration tests"
+          },
+          {
+            "index": 15,
+            "name": "Run Go H2 L3 integration tests"
+          },
+          {
+            "index": 16,
+            "name": "Run Go H2 L1 CRUD CLI smoke test"
+          },
+          {
+            "index": 17,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          },
+          {
+            "index": 18,
+            "name": "Save H2 test reports and server log",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "go-h2-test-results",
+              "path": "/tmp/go-unit-test.json\n/tmp/go-h2-l1-test.json\n/tmp/go-h2-l2-test.json\n/tmp/go-h2-l3-test.json\n/tmp/ojp-server.log\n",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "go-ci-result": {
+        "name": "Go CI Result",
+        "needs": [
+          "detect-changes",
+          "go-h2-integration"
+        ],
+        "if": "always()",
+        "runs-on": "ubuntu-latest",
+        "source_line": 156,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Verify selected suite result"
+          }
+        ]
+      }
+    }
+  },
+  "main.yml": {
+    "name": "Main CI",
+    "permissions": {
+      "contents": "read",
+      "packages": "read"
+    },
+    "on": {
+      "push": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "pull_request": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "workflow_dispatch": {
+        "inputs": {
+          "full_suite": {
+            "description": "Run all test suites",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "detect-changes": {
+        "uses": "./.github/workflows/ci-test-selection.yml",
+        "source_line": 72,
+        "steps": []
+      },
+      "java-verify": {
+        "name": "Verify selected Java modules (JDK 25)",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java_build == 'true' }}",
+        "source_line": 77,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Test Maven mirror configuration"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Install selected reactor and dependencies"
+          },
+          {
+            "index": 7,
+            "name": "Verify selected modules only"
+          },
+          {
+            "index": 8,
+            "name": "Upload OJP Server JAR",
+            "if": "${{ env.BUILD_SERVER_JAR == 'true' }}",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "ojp-server-jar",
+              "path": "ojp-server/target/ojp-server-*.jar\n!ojp-server/target/ojp-server-*-sources.jar\n!ojp-server/target/ojp-server-*-javadoc.jar\n",
+              "retention-days": 1,
+              "if-no-files-found": "error"
+            }
+          }
+        ]
+      },
+      "resolve-version": {
+        "name": "Resolve OJP image tag",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' }}",
+        "source_line": 153,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Resolve version",
+            "id": "version"
+          }
+        ]
+      },
+      "build-ojp-image": {
+        "name": "Build shared OJP Server image",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "java-verify",
+          "resolve-version"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.java-verify.result == 'success' && needs.resolve-version.result == 'success' }}",
+        "source_line": 184,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server JAR",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-jar",
+              "path": "ojp-server/target"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Verify executable server artifacts",
+            "timeout-minutes": 3
+          },
+          {
+            "index": 7,
+            "name": "Restore JDBC driver cache",
+            "uses": "actions/cache@v4",
+            "with": {
+              "path": "ojp-server/ojp-libs",
+              "key": "jdbc-drivers-image-${{ hashFiles('ojp-server/download-drivers.sh', 'scripts/odbc-jdbc-drivers/pom.xml', 'pom.xml') }}"
+            }
+          },
+          {
+            "index": 8,
+            "name": "Download JDBC drivers for all Java integration suites"
+          },
+          {
+            "index": 9,
+            "name": "Log in to GHCR",
+            "uses": "docker/login-action@v3.5.0",
+            "with": {}
+          },
+          {
+            "index": 10,
+            "name": "Set up Docker Buildx",
+            "uses": "docker/setup-buildx-action@v3.11.1"
+          },
+          {
+            "index": 11,
+            "name": "Resolve base image registry",
+            "id": "base"
+          },
+          {
+            "index": 12,
+            "name": "Build OJP Server Docker image",
+            "uses": "docker/build-push-action@v6.18.0",
+            "with": {
+              "target": "slim",
+              "load": true,
+              "tags": "${{ needs.resolve-version.outputs.ojp_image }}",
+              "cache-from": "type=gha,scope=ojp-server-ci",
+              "cache-to": "type=gha,mode=max,scope=ojp-server-ci"
+            }
+          },
+          {
+            "index": 13,
+            "name": "Build full OJP Server Docker image",
+            "uses": "docker/build-push-action@v6.18.0",
+            "with": {
+              "target": "full",
+              "load": true,
+              "tags": "${{ needs.resolve-version.outputs.ojp_image }}-full",
+              "cache-from": "type=gha,scope=ojp-server-ci\ntype=gha,scope=ojp-server-full-ci\n",
+              "cache-to": "type=gha,mode=max,scope=ojp-server-full-ci"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Validate image variants"
+          },
+          {
+            "index": 15,
+            "name": "Save OJP Server Docker image"
+          },
+          {
+            "index": 16,
+            "name": "Upload OJP Server Docker image",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}/ojp-server-image.tar",
+              "retention-days": 1,
+              "compression-level": 0,
+              "if-no-files-found": "error"
+            }
+          },
+          {
+            "index": 17,
+            "name": "Upload full OJP Server Docker image",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "ojp-server-full-image",
+              "path": "${{ runner.temp }}/ojp-server-full-image.tar",
+              "retention-days": 1,
+              "compression-level": 0,
+              "if-no-files-found": "error"
+            }
+          }
+        ]
+      },
+      "build-jdbc": {
+        "name": "Build shared JDBC test artifacts (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 320,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25 for reactor dependencies",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install JDBC reactor dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Test ojp-grpc-commons",
+            "if": "matrix.java-version == 25"
+          },
+          {
+            "index": 7,
+            "name": "Set up JDK ${{ matrix.java-version }} for JDBC",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 8,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 9,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 10,
+            "name": "Build JDBC driver and test classes"
+          },
+          {
+            "index": 11,
+            "name": "Package shared build"
+          },
+          {
+            "index": 12,
+            "name": "Upload shared build",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "ojp-jdbc-build-java-${{ matrix.java-version }}",
+              "path": "${{ runner.temp }}/ojp-jdbc-build.tar.gz",
+              "retention-days": 1,
+              "if-no-files-found": "error"
+            }
+          }
+        ]
+      },
+      "build-test": {
+        "name": "Build & Test (H2 - Fast Fail-Fast)",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "java-verify",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.java-verify.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ],
+            "image-variant": [
+              "slim",
+              "full"
+            ]
+          }
+        },
+        "source_line": 389,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server Docker image",
+            "if": "matrix.image-variant == 'slim'",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Download full OJP Server Docker image",
+            "if": "matrix.image-variant == 'full'",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-full-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server container"
+          },
+          {
+            "index": 9,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 10,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 13,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 15,
+            "name": "Test (ojp-jdbc-driver) with H2 only"
+          },
+          {
+            "index": 16,
+            "name": "Verify JDBC H2 L9 XA coverage"
+          },
+          {
+            "index": 17,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "dotnet-crud-test": {
+        "name": ".NET ADO.NET L1 Test against H2",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.dotnet == 'true' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 497,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Build and Install (ojp-grpc-commons)"
+          },
+          {
+            "index": 6,
+            "name": "Restore JDBC driver cache",
+            "uses": "actions/cache@v4",
+            "with": {
+              "path": "ojp-libs",
+              "key": "jdbc-drivers-${{ hashFiles('ojp-server/download-drivers.sh', 'scripts/odbc-jdbc-drivers/pom.xml', 'pom.xml') }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Download open source JDBC drivers"
+          },
+          {
+            "index": 8,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 9,
+            "name": "Set up .NET 8",
+            "uses": "actions/setup-dotnet@v4",
+            "with": {
+              "dotnet-version": "8.0.x"
+            }
+          },
+          {
+            "index": 10,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 11,
+            "name": "Wait for OJP server"
+          },
+          {
+            "index": 12,
+            "name": "Run all .NET tests with H2 L1 integration enabled"
+          },
+          {
+            "index": 13,
+            "name": "Show OJP server log",
+            "if": "always()"
+          },
+          {
+            "index": 14,
+            "name": "Save .NET H2 L1 test report and server log",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "dotnet-h2-l1-test-results",
+              "path": "ojp-client-dotnet-ado-net/TestResults/\n/tmp/ojp-server-dotnet.log\n",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "ruby-dbi-test": {
+        "name": "Ruby DBI Client Tests (H2)",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.ruby == 'true' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 590,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Restore JDBC driver cache",
+            "uses": "actions/cache@v4",
+            "with": {
+              "path": "ojp-libs",
+              "key": "jdbc-drivers-${{ hashFiles('ojp-server/download-drivers.sh', 'scripts/odbc-jdbc-drivers/pom.xml', 'pom.xml') }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Download open source JDBC drivers"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Set up Ruby",
+            "uses": "ruby/setup-ruby@v1",
+            "with": {
+              "ruby-version": 3.2,
+              "bundler-cache": true
+            }
+          },
+          {
+            "index": 9,
+            "name": "Verify generated Ruby protocol bindings"
+          },
+          {
+            "index": 10,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 11,
+            "name": "Wait for OJP server"
+          },
+          {
+            "index": 12,
+            "name": "Run all Ruby DBI unit and H2 integration tests"
+          },
+          {
+            "index": 13,
+            "name": "Show OJP server log",
+            "if": "always()"
+          },
+          {
+            "index": 14,
+            "name": "Save Ruby H2 test report and server log",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "ruby-h2-l1-test-results",
+              "path": "/tmp/ruby-h2-l1-test.log\n/tmp/ojp-server.log\n",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "python-h2-l1": {
+        "name": "Python DB-API Tests against H2",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.python == 'true' }}",
+        "timeout-minutes": 20,
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 685,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up Java 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "25",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Set up Python",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 7,
+            "name": "Restore JDBC driver cache",
+            "uses": "actions/cache@v4",
+            "with": {
+              "path": "ojp-libs",
+              "key": "jdbc-drivers-${{ hashFiles('ojp-server/download-drivers.sh', 'scripts/odbc-jdbc-drivers/pom.xml', 'pom.xml') }}"
+            }
+          },
+          {
+            "index": 8,
+            "name": "Download JDBC drivers"
+          },
+          {
+            "index": 9,
+            "name": "Install Python client"
+          },
+          {
+            "index": 10,
+            "name": "Check Python protobuf generation"
+          },
+          {
+            "index": 11,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 12,
+            "name": "Start second OJP server for Python multinode tests"
+          },
+          {
+            "index": 13,
+            "name": "Run all Python unit and H2 integration tests"
+          },
+          {
+            "index": 14,
+            "name": "Run Python H2 multinode tests"
+          },
+          {
+            "index": 15,
+            "name": "Run Python H2 mTLS tests"
+          },
+          {
+            "index": 16,
+            "name": "Verify Python client selects a healthy node after failure"
+          },
+          {
+            "index": 17,
+            "name": "Verify Python client detects recovered OJP node"
+          },
+          {
+            "index": 18,
+            "name": "Stop OJP server",
+            "if": "always()"
+          },
+          {
+            "index": 19,
+            "name": "Save Python test results and server log",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "python-h2-l1-test-results",
+              "path": "/tmp/ojp-client-python-dbapi-tests.log\n/tmp/ojp-client-python-dbapi-server.log\n/tmp/ojp-client-python-dbapi-server-1060.log\n/tmp/ojp-client-python-dbapi-server-recovered.log\n/tmp/ojp-python-h2-tcp.log\n/tmp/ojp-python-h2-mtls-*.log\n",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "python-postgres-test": {
+        "name": "Python DB-API Tests against PostgreSQL",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.python == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "timeout-minutes": 30,
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 955,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up Java 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "25",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Set up Python",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Start PostgreSQL"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Download JDBC drivers"
+          },
+          {
+            "index": 9,
+            "name": "Install Python client"
+          },
+          {
+            "index": 10,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 11,
+            "name": "Run Python PostgreSQL integration tests"
+          },
+          {
+            "index": 12,
+            "name": "Run Python L1 tests with H2 and PostgreSQL in one CSV"
+          },
+          {
+            "index": 13,
+            "name": "Generate PostgreSQL mTLS certificates"
+          },
+          {
+            "index": 14,
+            "name": "Start two PostgreSQL-backed mTLS OJP servers"
+          },
+          {
+            "index": 15,
+            "name": "Run PostgreSQL DB-API L10 suite and certificate checks over mTLS"
+          },
+          {
+            "index": 16,
+            "name": "Verify Python client selects the healthy PostgreSQL mTLS node"
+          },
+          {
+            "index": 17,
+            "name": "Verify Python client detects recovered PostgreSQL mTLS node"
+          },
+          {
+            "index": 18,
+            "name": "Stop test services",
+            "if": "always()"
+          },
+          {
+            "index": 19,
+            "name": "Save PostgreSQL test logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "python-postgres-test-results",
+              "path": "/tmp/ojp-python-postgres-tests.log\n/tmp/ojp-python-postgres-server.log\n/tmp/ojp-python-postgres-mtls-*.log\n",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "python-database-test": {
+        "name": "Python DB-API Tests against ${{ matrix.database }}",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.python == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "timeout-minutes": 90,
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "database": [
+              "mysql",
+              "mariadb",
+              "oracle",
+              "sqlserver",
+              "db2",
+              "cockroachdb"
+            ]
+          }
+        },
+        "source_line": 1254,
+        "services": {
+          "mysql": {
+            "image": "${{ matrix.database == 'mysql' && 'mysql:8.0' || '' }}",
+            "options": "--health-cmd \"mysqladmin ping -h localhost -u root -prootpassword\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3306:3306"
+            ]
+          },
+          "mariadb": {
+            "image": "${{ matrix.database == 'mariadb' && 'mariadb:10.11' || '' }}",
+            "options": "--health-cmd \"mysqladmin ping -h localhost -u root -prootpassword\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3307:3306"
+            ]
+          },
+          "oracle": {
+            "image": "${{ matrix.database == 'oracle' && 'gvenzl/oracle-xe:21-full' || '' }}",
+            "options": "--health-cmd \"echo 'SELECT 1 FROM DUAL;' | sqlplus -s system/testpassword@localhost/XEPDB1\" --health-interval=20s --health-timeout=10s --health-retries=20",
+            "ports": [
+              "1521:1521"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up Java 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "25",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Set up Python",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 7,
+            "name": "Download JDBC drivers"
+          },
+          {
+            "index": 8,
+            "name": "Install Python client"
+          },
+          {
+            "index": 9,
+            "name": "Prepare database"
+          },
+          {
+            "index": 10,
+            "name": "Start two OJP servers"
+          },
+          {
+            "index": 11,
+            "name": "Run Python database integration tests"
+          },
+          {
+            "index": 12,
+            "name": "Start two mTLS OJP servers"
+          },
+          {
+            "index": 13,
+            "name": "Run Python database L10 suite over mTLS",
+            "if": "matrix.database != 'cockroachdb'"
+          },
+          {
+            "index": 14,
+            "name": "Run Python database mTLS authentication tests"
+          },
+          {
+            "index": 15,
+            "name": "Stop test services",
+            "if": "always()"
+          },
+          {
+            "index": 16,
+            "name": "Save Python database test logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "python-${{ matrix.database }}-test-results",
+              "path": "/tmp/ojp-python-database-tests.log\n/tmp/ojp-python-database-l10-mtls-tests.log\n/tmp/ojp-python-database-server-*.log\n/tmp/ojp-python-database-mtls-*.log\n",
+              "if-no-files-found": "warn",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "postgres-test": {
+        "name": "PostgreSQL Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 1570,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Start Postgres"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server container"
+          },
+          {
+            "index": 9,
+            "name": "Start OJP Server container for XA budget test"
+          },
+          {
+            "index": 10,
+            "name": "Start three OJP servers for multinode budget test",
+            "if": "matrix.java-version == 25"
+          },
+          {
+            "index": 11,
+            "name": "Start OJP Server container (SQL enhancer on port 10593)"
+          },
+          {
+            "index": 12,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 13,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 15,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 16,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 17,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 18,
+            "name": "Test (ojp-jdbc-driver) with PostgreSQL enabled"
+          },
+          {
+            "index": 19,
+            "name": "Verify multinode budget with three healthy servers",
+            "if": "matrix.java-version == 25"
+          },
+          {
+            "index": 20,
+            "name": "Stop one multinode budget server",
+            "if": "matrix.java-version == 25"
+          },
+          {
+            "index": 21,
+            "name": "Verify multinode budget is redistributed after server failure",
+            "if": "matrix.java-version == 25"
+          },
+          {
+            "index": 22,
+            "name": "Run SQL Enhancer Integration Test"
+          },
+          {
+            "index": 23,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          },
+          {
+            "index": 24,
+            "name": "Show multinode budget server logs",
+            "if": "always() && matrix.java-version == 25"
+          }
+        ]
+      },
+      "mysql-test": {
+        "name": "MySQL Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 1768,
+        "services": {
+          "mysql": {
+            "image": "mysql:8.0",
+            "options": "--health-cmd \"mysqladmin ping\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3306:3306"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 7,
+            "name": "Start OJP Server container"
+          },
+          {
+            "index": 8,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 9,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 10,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 13,
+            "name": "Grant MySQL XA recovery permission"
+          },
+          {
+            "index": 14,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 15,
+            "name": "Test (ojp-jdbc-driver) with MySQL enabled"
+          },
+          {
+            "index": 16,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "mariadb-test": {
+        "name": "MariaDB Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 1895,
+        "services": {
+          "mariadb": {
+            "image": "mariadb:10.11",
+            "options": "--health-cmd \"mysqladmin ping -h localhost -u root -prootpassword\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3307:3306"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 7,
+            "name": "Start OJP Server container"
+          },
+          {
+            "index": 8,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 9,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 10,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 13,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 14,
+            "name": "Test (ojp-jdbc-driver) with MariaDB enabled"
+          },
+          {
+            "index": 15,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "cockroachdb-test": {
+        "name": "CockroachDB Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 2006,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Start CockroachDB"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server container"
+          },
+          {
+            "index": 9,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 10,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 13,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 15,
+            "name": "Test (ojp-jdbc-driver) with CockroachDB enabled"
+          },
+          {
+            "index": 16,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "db2-test": {
+        "name": "DB2 Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 2109,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Start DB2"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server container with DB2 driver from ojp-server/ojp-libs"
+          },
+          {
+            "index": 9,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 10,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 13,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 15,
+            "name": "Test (ojp-jdbc-driver) with DB2 enabled"
+          },
+          {
+            "index": 16,
+            "name": "Generate DB2 mTLS test certificates",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 17,
+            "name": "Start two DB2 mTLS OJP servers",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 18,
+            "name": "Verify DB2 JDBC, XA, affinity, and multinode behavior over mTLS",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 19,
+            "name": "Verify DB2 sticky-session failure does not reroute",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 20,
+            "name": "Restart DB2 affinity server",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 21,
+            "name": "Verify DB2 stateless failover while one server is unavailable",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 22,
+            "name": "Verify DB2 recovery after the first server returns",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 23,
+            "name": "Verify DB2 stateless failover while the second server is unavailable",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 24,
+            "name": "Verify DB2 recovery after the second server returns",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 25,
+            "name": "Reject DB2 clients without a certificate",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 26,
+            "name": "Reject DB2 clients with untrusted certificates",
+            "if": "${{ matrix.java-version == 25 }}"
+          },
+          {
+            "index": 27,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          },
+          {
+            "index": 28,
+            "name": "Show DB2 mTLS OJP server logs and clean up",
+            "if": "always() && matrix.java-version == 25"
+          }
+        ]
+      },
+      "multinode-test": {
+        "name": "Multinode Integration Test (Run ${{ matrix.run }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "max-parallel": 1,
+          "matrix": {
+            "run": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "source_line": 2613,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Start Postgres"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server 1 on port 10591"
+          },
+          {
+            "index": 9,
+            "name": "Start OJP Server 2 on port 10592"
+          },
+          {
+            "index": 10,
+            "name": "Wait for OJP servers to start"
+          },
+          {
+            "index": 11,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": 25
+            }
+          },
+          {
+            "index": 12,
+            "name": "Create temp directory for test logs"
+          },
+          {
+            "index": 13,
+            "name": "Start MultinodeIntegrationTest with nohup"
+          },
+          {
+            "index": 14,
+            "name": "Check PostgreSQL connections during test"
+          },
+          {
+            "index": 15,
+            "name": "Kill OJP Server 1"
+          },
+          {
+            "index": 16,
+            "name": "Check PostgreSQL connections after killing Server 1"
+          },
+          {
+            "index": 17,
+            "name": "Restart OJP Server 1"
+          },
+          {
+            "index": 18,
+            "name": "Check PostgreSQL connections after restarting Server 1"
+          },
+          {
+            "index": 19,
+            "name": "Kill OJP Server 2"
+          },
+          {
+            "index": 20,
+            "name": "Check PostgreSQL connections after killing Server 2"
+          },
+          {
+            "index": 21,
+            "name": "Restart OJP Server 2"
+          },
+          {
+            "index": 22,
+            "name": "Check PostgreSQL connections after restarting Server 2"
+          },
+          {
+            "index": 23,
+            "name": "Signal MultinodeIntegrationTest keepalive to stop",
+            "if": "always()"
+          },
+          {
+            "index": 24,
+            "name": "Wait for MultinodeIntegrationTest to complete"
+          },
+          {
+            "index": 25,
+            "name": "Verify test results"
+          },
+          {
+            "index": 26,
+            "name": "Show OJP Server 1 log",
+            "if": "always()"
+          },
+          {
+            "index": 27,
+            "name": "Show OJP Server 2 log",
+            "if": "always()"
+          },
+          {
+            "index": 28,
+            "name": "Show MultinodeIntegrationTest log",
+            "if": "always()"
+          },
+          {
+            "index": 29,
+            "name": "Cleanup",
+            "if": "always()"
+          }
+        ]
+      },
+      "multinode-xa-test": {
+        "name": "Multinode XA Integration Test (Run ${{ matrix.run }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "max-parallel": 1,
+          "matrix": {
+            "run": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "source_line": 3025,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Start Postgres"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server 1 on port 10591"
+          },
+          {
+            "index": 9,
+            "name": "Start OJP Server 2 on port 10592"
+          },
+          {
+            "index": 10,
+            "name": "Wait for OJP servers to start"
+          },
+          {
+            "index": 11,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": 25
+            }
+          },
+          {
+            "index": 12,
+            "name": "Create temp directory for test logs"
+          },
+          {
+            "index": 13,
+            "name": "Start MultinodeXAIntegrationTest with nohup"
+          },
+          {
+            "index": 14,
+            "name": "Check PostgreSQL connections during XA test"
+          },
+          {
+            "index": 15,
+            "name": "Kill OJP Server 1"
+          },
+          {
+            "index": 16,
+            "name": "Check PostgreSQL connections after killing Server 1"
+          },
+          {
+            "index": 17,
+            "name": "Restart OJP Server 1"
+          },
+          {
+            "index": 18,
+            "name": "Check PostgreSQL connections after restarting Server 1"
+          },
+          {
+            "index": 19,
+            "name": "Kill OJP Server 2"
+          },
+          {
+            "index": 20,
+            "name": "Check PostgreSQL connections after killing Server 2"
+          },
+          {
+            "index": 21,
+            "name": "Restart OJP Server 2"
+          },
+          {
+            "index": 22,
+            "name": "Check PostgreSQL connections after restarting Server 2"
+          },
+          {
+            "index": 23,
+            "name": "Signal MultinodeXAIntegrationTest keepalive to stop",
+            "if": "always()"
+          },
+          {
+            "index": 24,
+            "name": "Wait for MultinodeXAIntegrationTest to complete"
+          },
+          {
+            "index": 25,
+            "name": "Verify test results"
+          },
+          {
+            "index": 26,
+            "name": "Show OJP Server 1 log",
+            "if": "always()"
+          },
+          {
+            "index": 27,
+            "name": "Show OJP Server 2 log",
+            "if": "always()"
+          },
+          {
+            "index": 28,
+            "name": "Show MultinodeXAIntegrationTest log",
+            "if": "always()"
+          },
+          {
+            "index": 29,
+            "name": "Cleanup",
+            "if": "always()"
+          }
+        ]
+      },
+      "oracle-test": {
+        "name": "Oracle Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 3471,
+        "services": {
+          "oracle": {
+            "image": "gvenzl/oracle-xe:21-full",
+            "options": "--name ojp-oracle --health-cmd \"echo 'SELECT 1 FROM DUAL;' | sqlplus -s system/testpassword@localhost/XEPDB1\" --health-interval 20s --health-timeout 10s --health-retries 10",
+            "ports": [
+              "1521:1521"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Grant XA permissions to Oracle test user"
+          },
+          {
+            "index": 3,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 6,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 8,
+            "name": "Start OJP Server container with Oracle driver from ojp-server/ojp-libs"
+          },
+          {
+            "index": 9,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 10,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 13,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 14,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 15,
+            "name": "Test (ojp-jdbc-driver) with Oracle enabled"
+          },
+          {
+            "index": 16,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "sqlserver-tests": {
+        "name": "SQL Server Integration Tests (JDK ${{ matrix.java-version }})",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "java-version": [
+              11,
+              17,
+              21,
+              25
+            ]
+          }
+        },
+        "source_line": 3646,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25 for build",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server Docker image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Load OJP Server Docker image"
+          },
+          {
+            "index": 7,
+            "name": "Start OJP Server container with SQL Server driver from ojp-server/ojp-libs"
+          },
+          {
+            "index": 8,
+            "name": "Wait for ojp-server to start"
+          },
+          {
+            "index": 9,
+            "name": "Set up JDK ${{ matrix.java-version }} for ojp-jdbc-driver",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": "${{ matrix.java-version }}",
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 10,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 11,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 12,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": "${{ matrix.java-version }}"
+            }
+          },
+          {
+            "index": 13,
+            "name": "Start OJP Server container (LOB release on port 10598)"
+          },
+          {
+            "index": 14,
+            "name": "Run SQL Server Integration Tests"
+          },
+          {
+            "index": 15,
+            "name": "Show ojp-server.log",
+            "if": "always()"
+          }
+        ]
+      },
+      "cpp-odbc-test": {
+        "name": "C++ ODBC H2 L1-L9 Tests",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.cpp == 'true' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 3744,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install native dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Set up Python for pyodbc",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Install pyodbc"
+          },
+          {
+            "index": 8,
+            "name": "Run ODBC integration tests"
+          },
+          {
+            "index": 9,
+            "name": "Save ODBC test reports and server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "cpp-odbc-h2-l1-l9-test-results",
+              "path": "ojp-odbc-integration/target/odbc-results/",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "h2-integration-gate": {
+        "name": "Selected H2 Integration Tests Passed",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "build-test",
+          "dotnet-crud-test",
+          "ruby-dbi-test",
+          "python-h2-l1",
+          "cpp-odbc-test"
+        ],
+        "if": "${{ !cancelled() }}",
+        "source_line": 3795,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Check selected H2 integration results"
+          }
+        ]
+      },
+      "cpp-odbc-postgres-test": {
+        "name": "C++ ODBC PostgreSQL L1-L10 Tests",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.cpp == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 3839,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install native dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Set up Python for pyodbc",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Install pyodbc"
+          },
+          {
+            "index": 8,
+            "name": "Run ODBC integration tests"
+          },
+          {
+            "index": 9,
+            "name": "Save ODBC test reports and server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "cpp-odbc-postgresql-l1-l10-test-results",
+              "path": "ojp-odbc-integration/target/odbc-results/",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "cpp-odbc-mariadb-test": {
+        "name": "C++ ODBC MariaDB/MySQL L1-L10 Tests",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.cpp == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 3889,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install native dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Set up Python for pyodbc",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Install pyodbc"
+          },
+          {
+            "index": 8,
+            "name": "Run ODBC integration tests"
+          },
+          {
+            "index": 9,
+            "name": "Save ODBC test reports and server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "cpp-odbc-mariadb-mysql-l1-l10-test-results",
+              "path": "ojp-odbc-integration/target/odbc-results/",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "cpp-odbc-sqlserver-test": {
+        "name": "C++ ODBC SQL Server L1-L10 Tests",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.cpp == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 3939,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install native dependencies"
+          },
+          {
+            "index": 6,
+            "name": "Set up Python for pyodbc",
+            "uses": "actions/setup-python@v6",
+            "with": {
+              "python-version": "3.12"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Install pyodbc"
+          },
+          {
+            "index": 8,
+            "name": "Run ODBC integration tests"
+          },
+          {
+            "index": 9,
+            "name": "Save ODBC test reports and server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "cpp-odbc-sqlserver-l1-l10-test-results",
+              "path": "ojp-odbc-integration/target/odbc-results/",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "cpp-odbc-other-databases": {
+        "name": "C++ ODBC database integration",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.cpp == 'true' && needs.h2-integration-gate.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "database": [
+              "oracle",
+              "db2",
+              "cockroachdb"
+            ]
+          }
+        },
+        "uses": "./.github/workflows/cpp-odbc-database-integration.yml",
+        "source_line": 3983,
+        "steps": []
+      },
+      "notify-integration": {
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.framework == 'true' && needs.h2-integration-gate.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}",
+        "runs-on": "ubuntu-latest",
+        "source_line": 3999,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Trigger OJP Framework Integration Repo Workflow",
+            "uses": "peter-evans/repository-dispatch@v3",
+            "with": {}
+          }
+        ]
+      },
+      "jdbc-mtls-test": {
+        "name": "JDBC PostgreSQL mTLS Integration Test",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "source_line": 4011,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up Java 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Start PostgreSQL with XA support"
+          },
+          {
+            "index": 6,
+            "name": "Load OJP Server image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Generate test certificates"
+          },
+          {
+            "index": 8,
+            "name": "Start two mTLS OJP servers"
+          },
+          {
+            "index": 9,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": 25
+            }
+          },
+          {
+            "index": 10,
+            "name": "Verify mTLS JDBC, session, and XA behavior"
+          },
+          {
+            "index": 11,
+            "name": "Reject clients without a certificate"
+          },
+          {
+            "index": 12,
+            "name": "Reject untrusted client certificates"
+          },
+          {
+            "index": 13,
+            "name": "Save mTLS test logs",
+            "if": "always()"
+          },
+          {
+            "index": 14,
+            "name": "Upload mTLS server logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "jdbc-mtls-test-logs",
+              "path": "${{ runner.temp }}/ojp-jdbc-mtls-*.log",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "jdbc-mtls-multidb-test": {
+        "name": "JDBC ${{ matrix.database }} mTLS Integration Test",
+        "runs-on": "ubuntu-latest",
+        "needs": [
+          "detect-changes",
+          "h2-integration-gate",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc"
+        ],
+        "if": "${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.java == 'true' && needs.h2-integration-gate.result == 'success' && needs.resolve-version.result == 'success' && needs.build-ojp-image.result == 'success' && needs.build-jdbc.result == 'success' }}",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "database": [
+              "mysql",
+              "mariadb",
+              "oracle",
+              "sqlserver"
+            ]
+          }
+        },
+        "source_line": 4172,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "name": "Set up Java 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Download OJP Server image",
+            "uses": "actions/download-artifact@v4.3.0",
+            "with": {
+              "name": "ojp-server-image",
+              "path": "${{ runner.temp }}"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Start database and configure XA"
+          },
+          {
+            "index": 7,
+            "name": "Load OJP image and generate test certificates"
+          },
+          {
+            "index": 8,
+            "name": "Start two mTLS OJP servers"
+          },
+          {
+            "index": 9,
+            "name": "Restore shared JDBC build",
+            "uses": "./.github/actions/restore-jdbc-build",
+            "with": {
+              "java-version": 25
+            }
+          },
+          {
+            "index": 10,
+            "name": "Verify JDBC and XA over mTLS"
+          },
+          {
+            "index": 11,
+            "name": "Reject clients without a certificate"
+          },
+          {
+            "index": 12,
+            "name": "Reject untrusted client certificates"
+          },
+          {
+            "index": 13,
+            "name": "Save JDBC L10 logs",
+            "if": "always()"
+          },
+          {
+            "index": 14,
+            "name": "Upload JDBC L10 logs",
+            "if": "always()",
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "jdbc-l10-${{ matrix.database }}-logs",
+              "path": "${{ runner.temp }}/ojp-jdbc-l10-*.log",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "main-ci-result": {
+        "name": "Main CI Result",
+        "runs-on": "ubuntu-latest",
+        "if": "${{ always() }}",
+        "needs": [
+          "detect-changes",
+          "java-verify",
+          "resolve-version",
+          "build-ojp-image",
+          "build-jdbc",
+          "build-test",
+          "dotnet-crud-test",
+          "ruby-dbi-test",
+          "python-h2-l1",
+          "python-postgres-test",
+          "python-database-test",
+          "cpp-odbc-test",
+          "h2-integration-gate",
+          "postgres-test",
+          "mysql-test",
+          "mariadb-test",
+          "cockroachdb-test",
+          "db2-test",
+          "multinode-test",
+          "multinode-xa-test",
+          "jdbc-mtls-test",
+          "jdbc-mtls-multidb-test",
+          "oracle-test",
+          "sqlserver-tests",
+          "cpp-odbc-postgres-test",
+          "cpp-odbc-mariadb-test",
+          "cpp-odbc-sqlserver-test",
+          "cpp-odbc-other-databases",
+          "notify-integration"
+        ],
+        "source_line": 4414,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Check all selected suite results"
+          }
+        ]
+      }
+    }
+  },
+  "meterian-scanner.yml": {
+    "name": "Meterian Scanner",
+    "on": {
+      "push": {
+        "branches-ignore": [
+          "**meterian-bot/pr**"
+        ]
+      },
+      "schedule": [
+        {
+          "cron": "0 0 * * *"
+        }
+      ],
+      "workflow_dispatch": null
+    },
+    "jobs": {
+      "branches": {
+        "runs-on": "ubuntu-latest",
+        "source_line": 12,
+        "steps": [
+          {
+            "index": 1,
+            "id": "b"
+          }
+        ]
+      },
+      "meterian_scan": {
+        "needs": "branches",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "branch": "${{ fromJson(needs.branches.outputs.list) }}"
+          }
+        },
+        "name": "Meterian scan (${{ matrix.branch }})",
+        "runs-on": "ubuntu-latest",
+        "permissions": {
+          "contents": "write",
+          "pull-requests": "write"
+        },
+        "source_line": 29,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "ref": "${{ matrix.branch }}"
+            }
+          },
+          {
+            "index": 2,
+            "name": "Get checked-out commit",
+            "id": "sha"
+          },
+          {
+            "index": 3,
+            "name": "Meterian Scanner",
+            "uses": "MeterianHQ/meterian-github-action@v1.0.17",
+            "with": {}
+          }
+        ]
+      }
+    }
+  },
+  "node-client-integration.yml": {
+    "name": "Node client integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "push": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "pull_request": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "workflow_dispatch": {
+        "inputs": {
+          "full_suite": {
+            "description": "Run all test suites",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "detect-changes": {
+        "uses": "./.github/workflows/ci-test-selection.yml",
+        "source_line": 19,
+        "steps": []
+      },
+      "h2-integration": {
+        "needs": "detect-changes",
+        "if": "needs.detect-changes.outputs.node == 'true' || needs.detect-changes.outputs.node_typeorm == 'true'",
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 45,
+        "source_line": 24,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "uses": "actions/setup-node@v5",
+            "with": {
+              "node-version": "22",
+              "cache": "npm",
+              "cache-dependency-path": "ojp-node-driver/package-lock.json"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Install Node driver dependencies"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Download H2 JDBC driver"
+          },
+          {
+            "index": 9,
+            "name": "Start OJP nodes for H2 multinode suites"
+          },
+          {
+            "index": 10,
+            "name": "Run H2 integration suites"
+          },
+          {
+            "index": 11,
+            "name": "Remove H2 OJP nodes",
+            "if": "always()"
+          }
+        ]
+      },
+      "oracle-integration": {
+        "name": "Oracle integration",
+        "needs": [
+          "detect-changes",
+          "h2-integration"
+        ],
+        "if": "needs.detect-changes.outputs.node == 'true'",
+        "uses": "./.github/workflows/node-oracle-integration.yml",
+        "source_line": 143,
+        "steps": []
+      },
+      "db2-integration": {
+        "name": "DB2 integration",
+        "needs": [
+          "detect-changes",
+          "h2-integration"
+        ],
+        "if": "needs.detect-changes.outputs.node == 'true'",
+        "uses": "./.github/workflows/node-db2-integration.yml",
+        "source_line": 152,
+        "steps": []
+      },
+      "cockroachdb-integration": {
+        "name": "CockroachDB integration",
+        "needs": [
+          "detect-changes",
+          "h2-integration"
+        ],
+        "if": "needs.detect-changes.outputs.node == 'true'",
+        "uses": "./.github/workflows/node-cockroachdb-integration.yml",
+        "source_line": 159,
+        "steps": []
+      },
+      "integration": {
+        "name": "${{ matrix.database }} integration",
+        "needs": [
+          "detect-changes",
+          "h2-integration"
+        ],
+        "if": "needs.detect-changes.outputs.node == 'true' || needs.detect-changes.outputs.node_typeorm == 'true'",
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "database": "${{ fromJSON(needs.detect-changes.outputs.node == 'true' && '[\"postgres\",\"mysql\",\"mariadb\",\"sqlserver\"]' || '[\"postgres\",\"sqlserver\"]') }}"
+          }
+        },
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 45,
+        "source_line": 166,
+        "services": {
+          "mysql": {
+            "image": "${{ matrix.database == 'mysql' && 'mysql:8.0' || '' }}",
+            "options": "--health-cmd \"mysqladmin ping -h localhost -u root -prootpassword\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3306:3306"
+            ]
+          },
+          "mariadb": {
+            "image": "${{ matrix.database == 'mariadb' && 'mariadb:10.11' || '' }}",
+            "options": "--health-cmd \"mysqladmin ping -h localhost -u root -prootpassword\" --health-interval=10s --health-timeout=5s --health-retries=5",
+            "ports": [
+              "3307:3306"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "uses": "actions/setup-node@v5",
+            "with": {
+              "node-version": "22",
+              "cache": "npm",
+              "cache-dependency-path": "ojp-node-driver/package-lock.json"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Install and build Node driver"
+          },
+          {
+            "index": 7,
+            "name": "Run Node driver unit tests",
+            "if": "matrix.database == 'postgres'"
+          },
+          {
+            "index": 8,
+            "name": "Install and build TypeORM adapter",
+            "if": "needs.detect-changes.outputs.node_typeorm == 'true' && (matrix.database == 'postgres' || matrix.database == 'sqlserver')"
+          },
+          {
+            "index": 9,
+            "name": "Run TypeORM adapter unit tests",
+            "if": "needs.detect-changes.outputs.node_typeorm == 'true' && matrix.database == 'postgres'"
+          },
+          {
+            "index": 10,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 11,
+            "name": "Download JDBC drivers"
+          },
+          {
+            "index": 12,
+            "name": "Start databases"
+          },
+          {
+            "index": 13,
+            "name": "Grant MySQL XA recovery permission",
+            "if": "matrix.database == 'mysql'"
+          },
+          {
+            "index": 14,
+            "name": "Start OJP servers"
+          },
+          {
+            "index": 15,
+            "name": "Start two SQL Server mTLS OJP servers"
+          },
+          {
+            "index": 16,
+            "name": "Start two PostgreSQL mTLS OJP servers"
+          },
+          {
+            "index": 17,
+            "name": "Run database client integration suites",
+            "if": "needs.detect-changes.outputs.node == 'true'"
+          },
+          {
+            "index": 18,
+            "name": "Run TypeORM adapter integration suites",
+            "if": "needs.detect-changes.outputs.node_typeorm == 'true' && (matrix.database == 'postgres' || matrix.database == 'sqlserver')"
+          },
+          {
+            "index": 19,
+            "name": "Show logs and clean up test containers",
+            "if": "always() && env.NODE_TEST_PREFIX != ''"
+          }
+        ]
+      }
+    }
+  },
+  "node-cockroachdb-integration.yml": {
+    "name": "Node CockroachDB integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "secrets": {
+          "MAVEN_CACHE_USER": {
+            "required": false
+          },
+          "MAVEN_CACHE_TOKEN": {
+            "required": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "integration": {
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 45,
+        "source_line": 15,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "uses": "actions/setup-node@v5",
+            "with": {
+              "node-version": "22",
+              "cache": "npm",
+              "cache-dependency-path": "ojp-node-driver/package-lock.json"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Install Node driver dependencies"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Download PostgreSQL JDBC driver"
+          },
+          {
+            "index": 9,
+            "name": "Start CockroachDB"
+          },
+          {
+            "index": 10,
+            "name": "Start OJP nodes"
+          },
+          {
+            "index": 11,
+            "name": "Run CockroachDB integration suites"
+          },
+          {
+            "index": 12,
+            "name": "Show logs and clean up",
+            "if": "always() && env.NODE_COCKROACH_PREFIX != ''"
+          }
+        ]
+      }
+    }
+  },
+  "node-db2-integration.yml": {
+    "name": "Node DB2 integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "secrets": {
+          "MAVEN_CACHE_USER": {
+            "required": false
+          },
+          "MAVEN_CACHE_TOKEN": {
+            "required": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "integration": {
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 45,
+        "source_line": 15,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "uses": "actions/setup-node@v5",
+            "with": {
+              "node-version": "22",
+              "cache": "npm",
+              "cache-dependency-path": "ojp-node-driver/package-lock.json"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Install and build Node driver"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Download DB2 JDBC driver"
+          },
+          {
+            "index": 9,
+            "name": "Start DB2"
+          },
+          {
+            "index": 10,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 11,
+            "name": "Generate DB2 mTLS test certificates"
+          },
+          {
+            "index": 12,
+            "name": "Start two DB2 mTLS OJP servers"
+          },
+          {
+            "index": 13,
+            "name": "Run DB2 integration suites"
+          },
+          {
+            "index": 14,
+            "name": "Run DB2 L10 mTLS integration suite"
+          },
+          {
+            "index": 15,
+            "name": "Show logs and clean up",
+            "if": "always() && env.NODE_DB2_PREFIX != ''"
+          }
+        ]
+      }
+    }
+  },
+  "node-oracle-integration.yml": {
+    "name": "Node Oracle integration",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "secrets": {
+          "MAVEN_CACHE_USER": {
+            "required": false
+          },
+          "MAVEN_CACHE_TOKEN": {
+            "required": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "oracle-integration": {
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 90,
+        "source_line": 15,
+        "services": {
+          "oracle": {
+            "image": "gvenzl/oracle-xe:21-full",
+            "options": "--health-cmd \"echo 'SELECT 1 FROM DUAL;' | sqlplus -s system/testpassword@localhost/XEPDB1\" --health-interval=20s --health-timeout=10s --health-retries=20",
+            "ports": [
+              "1521:1521"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5"
+          },
+          {
+            "index": 2,
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "distribution": "temurin",
+              "java-version": "25",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "uses": "actions/setup-node@v5",
+            "with": {
+              "node-version": "22",
+              "cache": "npm",
+              "cache-dependency-path": "ojp-node-driver/package-lock.json"
+            }
+          },
+          {
+            "index": 6,
+            "name": "Install and build Node driver"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Download Oracle JDBC driver"
+          },
+          {
+            "index": 9,
+            "name": "Grant Oracle XA permissions to the integration user"
+          },
+          {
+            "index": 10,
+            "name": "Start two plaintext OJP nodes"
+          },
+          {
+            "index": 11,
+            "name": "Generate mTLS test certificates"
+          },
+          {
+            "index": 12,
+            "name": "Start two Oracle mTLS OJP nodes"
+          },
+          {
+            "index": 13,
+            "name": "Run Oracle L1-L10 Node integration suites"
+          },
+          {
+            "index": 14,
+            "name": "Show OJP logs and remove test containers",
+            "if": "always()"
+          }
+        ]
+      }
+    }
+  },
+  "odbc-release-build.yml": {
+    "name": "ODBC release archives",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_call": {
+        "inputs": {
+          "version": {
+            "description": "OJP release version",
+            "required": true,
+            "type": "string"
+          }
+        }
+      },
+      "pull_request": {
+        "paths": [
+          ".github/workflows/odbc-release-build.yml",
+          ".github/workflows/release-odbc.yml",
+          ".github/workflows/release.yml",
+          "ojp-client-cpp-odbc/**",
+          "ojp-grpc-contract/proto/**",
+          "scripts/odbc-release-plan.py",
+          "scripts/package-odbc-release.py",
+          "scripts/checksum-odbc-release.py",
+          "scripts/check_odbc_exports.py",
+          "scripts/test_odbc_exports.py",
+          "scripts/test*odbc-release*.py"
+        ]
+      }
+    },
+    "jobs": {
+      "packaging-tests": {
+        "runs-on": "ubuntu-latest",
+        "source_line": 28,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "persist-credentials": false
+            }
+          }
+        ]
+      },
+      "build": {
+        "name": "${{ matrix.platform }}",
+        "runs-on": "${{ matrix.runner }}",
+        "timeout-minutes": 180,
+        "strategy": {
+          "fail-fast": false,
+          "matrix": {
+            "include": [
+              {
+                "platform": "linux-x86_64",
+                "runner": "ubuntu-24.04",
+                "triplet": "x64-linux"
+              },
+              {
+                "platform": "linux-aarch64",
+                "runner": "ubuntu-24.04-arm",
+                "triplet": "arm64-linux"
+              },
+              {
+                "platform": "macos-x86_64",
+                "runner": "macos-15-intel",
+                "triplet": "x64-osx"
+              },
+              {
+                "platform": "macos-arm64",
+                "runner": "macos-15",
+                "triplet": "arm64-osx"
+              },
+              {
+                "platform": "windows-x64",
+                "runner": "windows-2022",
+                "triplet": "x64-windows-static",
+                "arch": "x64"
+              },
+              {
+                "platform": "windows-x86",
+                "runner": "windows-2022",
+                "triplet": "x86-windows-static",
+                "arch": "x86"
+              }
+            ]
+          }
+        },
+        "source_line": 41,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 2,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "ref": "0170365f2ac2048e9ef5ab5faffa4064d803867d",
+              "path": ".release-deps/vcpkg",
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 3,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "ref": "6567f8c52f3efe3d02fa971c9233c2a0c7fca190",
+              "path": ".release-deps/googleapis",
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 4,
+            "uses": "ilammy/msvc-dev-cmd@v1",
+            "if": "runner.os == 'Windows'",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Install Linux ODBC headers",
+            "if": "runner.os == 'Linux'"
+          },
+          {
+            "index": 6,
+            "name": "Install macOS ODBC headers",
+            "if": "runner.os == 'macOS'"
+          },
+          {
+            "index": 7,
+            "name": "Prepare release-only dependency triplets",
+            "id": "dependencies"
+          },
+          {
+            "index": 8,
+            "name": "Restore dependency binaries",
+            "id": "dependency-cache",
+            "uses": "actions/cache/restore@v4",
+            "with": {
+              "path": "${{ env.VCPKG_DEFAULT_BINARY_CACHE }}",
+              "key": "odbc-vcpkg-v1-${{ matrix.runner }}-${{ matrix.triplet }}-${{ steps.dependencies.outputs.image }}-${{ hashFiles('.github/workflows/odbc-release-build.yml') }}",
+              "restore-keys": "odbc-vcpkg-v1-${{ matrix.runner }}-${{ matrix.triplet }}-\n"
+            }
+          },
+          {
+            "index": 9,
+            "name": "Build pinned dependencies"
+          },
+          {
+            "index": 10,
+            "name": "Save dependency binaries",
+            "if": "${{ steps.dependency-cache.outputs.cache-hit != 'true' }}",
+            "uses": "actions/cache/save@v4",
+            "with": {
+              "path": "${{ env.VCPKG_DEFAULT_BINARY_CACHE }}",
+              "key": "${{ steps.dependency-cache.outputs.cache-primary-key }}"
+            }
+          },
+          {
+            "index": 11,
+            "name": "Configure and build driver"
+          },
+          {
+            "index": 12,
+            "name": "Verify Linux driver exports",
+            "if": "runner.os == 'Linux'"
+          },
+          {
+            "index": 13,
+            "name": "Package"
+          },
+          {
+            "index": 14,
+            "name": "Test packaged driver"
+          },
+          {
+            "index": 15,
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "odbc-${{ matrix.platform }}",
+              "path": "dist/*.tar.gz\ndist/*.zip\n",
+              "if-no-files-found": "error",
+              "retention-days": 7
+            }
+          }
+        ]
+      }
+    }
+  },
+  "php-pdo-crud-test.yml": {
+    "name": "PHP PDO CRUD Test (H2)",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "push": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "pull_request": {
+        "branches": [
+          "main",
+          "lts/**"
+        ]
+      },
+      "workflow_dispatch": {
+        "inputs": {
+          "full_suite": {
+            "description": "Run the full CI suite",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "jobs": {
+      "detect-changes": {
+        "uses": "./.github/workflows/ci-test-selection.yml",
+        "source_line": 19,
+        "steps": []
+      },
+      "php-pdo-crud-test": {
+        "name": "PHP PDO L1 CRUD against H2",
+        "needs": "detect-changes",
+        "if": "needs.detect-changes.outputs.php == 'true'",
+        "runs-on": "ubuntu-latest",
+        "source_line": 24,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Git checkout",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 3,
+            "name": "Configure Maven mirror for trusted code",
+            "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/')) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 4,
+            "name": "Configure Maven direct mode for untrusted code",
+            "if": "${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lts/'))) }}",
+            "uses": "./.github/actions/setup-maven-mirror",
+            "with": {}
+          },
+          {
+            "index": 5,
+            "name": "Build and install shared protocol module"
+          },
+          {
+            "index": 6,
+            "name": "Download open-source JDBC drivers"
+          },
+          {
+            "index": 7,
+            "name": "Build OJP server"
+          },
+          {
+            "index": 8,
+            "name": "Set up PHP with gRPC extension",
+            "uses": "shivammathur/setup-php@v2",
+            "with": {
+              "php-version": "8.3"
+            }
+          },
+          {
+            "index": 9,
+            "name": "Install PHP dependencies"
+          },
+          {
+            "index": 10,
+            "name": "Verify generated protobuf classes"
+          },
+          {
+            "index": 11,
+            "name": "Lint PHP client and integration test"
+          },
+          {
+            "index": 12,
+            "name": "Run PHP unit checks"
+          },
+          {
+            "index": 13,
+            "name": "Start OJP server"
+          },
+          {
+            "index": 14,
+            "name": "Wait for OJP server"
+          },
+          {
+            "index": 15,
+            "name": "Run PHP H2 L1 integration test"
+          },
+          {
+            "index": 16,
+            "name": "Show OJP server log",
+            "if": "always()"
+          }
+        ]
+      },
+      "php-ci-result": {
+        "name": "PHP CI Result",
+        "needs": [
+          "detect-changes",
+          "php-pdo-crud-test"
+        ],
+        "if": "always()",
+        "runs-on": "ubuntu-latest",
+        "source_line": 121,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Verify selected suite result"
+          }
+        ]
+      }
+    }
+  },
+  "refresh-ci-base-images.yml": {
+    "name": "Refresh CI base-image mirrors",
+    "permissions": {
+      "contents": "read"
+    },
+    "concurrency": {
+      "group": "refresh-ci-base-images",
+      "cancel-in-progress": false
+    },
+    "on": {
+      "schedule": [
+        {
+          "cron": "23 4 * * 1"
+        }
+      ],
+      "workflow_dispatch": null,
+      "push": {
+        "branches": [
+          "main"
+        ],
+        "paths": [
+          ".github/workflows/refresh-ci-base-images.yml",
+          "ojp-server/Dockerfile"
+        ]
+      }
+    },
+    "jobs": {
+      "mirror": {
+        "name": "Mirror Alpine and Temurin to GHCR",
+        "if": "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
+        "runs-on": "ubuntu-latest",
+        "permissions": {
+          "contents": "read",
+          "packages": "write"
+        },
+        "source_line": 21,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Log in to GHCR",
+            "uses": "docker/login-action@v3.5.0",
+            "with": {}
+          },
+          {
+            "index": 2,
+            "name": "Copy upstream images and all platform manifests"
+          }
+        ]
+      }
+    }
+  },
+  "release-odbc.yml": {
+    "name": "Release ODBC",
+    "permissions": {
+      "contents": "read"
+    },
+    "on": {
+      "workflow_dispatch": {
+        "inputs": {
+          "version": {
+            "description": "OJP release version (for example 1.2.0 or 1.2.0-RC1)",
+            "required": true,
+            "type": "string"
+          },
+          "dry_run": {
+            "description": "Build and verify archives without publishing",
+            "required": false,
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      },
+      "workflow_call": {
+        "inputs": {
+          "version": {
+            "description": "OJP release version",
+            "required": true,
+            "type": "string"
+          },
+          "dry_run": {
+            "description": "Build and verify archives without publishing",
+            "required": false,
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "authorize": {
+        "name": "Authorize ODBC release",
+        "runs-on": "ubuntu-latest",
+        "source_line": 31,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Require authorized release user",
+            "if": "${{ github.actor != 'rrobetti' }}"
+          },
+          {
+            "index": 2,
+            "name": "Identify main release workflow",
+            "id": "caller"
+          }
+        ]
+      },
+      "approval": {
+        "name": "Approve standalone ODBC release",
+        "needs": "authorize",
+        "if": "${{ inputs.dry_run == false && needs.authorize.outputs.trusted_caller != 'true' }}",
+        "runs-on": "ubuntu-latest",
+        "environment": "release",
+        "source_line": 51,
+        "steps": []
+      },
+      "plan": {
+        "name": "Validate ODBC release version",
+        "needs": [
+          "authorize",
+          "approval"
+        ],
+        "if": "${{ !cancelled() && needs.authorize.result == 'success' && (needs.approval.result == 'success' || needs.approval.result == 'skipped') }}",
+        "runs-on": "ubuntu-latest",
+        "source_line": 60,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 2,
+            "name": "Check release version eligibility",
+            "id": "plan"
+          }
+        ]
+      },
+      "build": {
+        "name": "Build ODBC archives",
+        "needs": "plan",
+        "uses": "./.github/workflows/odbc-release-build.yml",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 92,
+        "steps": []
+      },
+      "verify": {
+        "name": "Verify ODBC archives",
+        "needs": [
+          "plan",
+          "build"
+        ],
+        "runs-on": "ubuntu-latest",
+        "source_line": 101,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 2,
+            "uses": "actions/download-artifact@v4",
+            "with": {
+              "pattern": "odbc-*",
+              "path": "${{ runner.temp }}/odbc-release",
+              "merge-multiple": true
+            }
+          },
+          {
+            "index": 3,
+            "name": "Verify archives and generate checksums"
+          },
+          {
+            "index": 4,
+            "uses": "actions/upload-artifact@v4.6.2",
+            "with": {
+              "name": "odbc-release-verified",
+              "path": "${{ runner.temp }}/odbc-release/*",
+              "if-no-files-found": "error",
+              "retention-days": 7
+            }
+          }
+        ]
+      },
+      "publish": {
+        "name": "Publish ODBC release",
+        "needs": [
+          "plan",
+          "verify"
+        ],
+        "if": "${{ inputs.dry_run == false }}",
+        "runs-on": "ubuntu-latest",
+        "source_line": 125,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/download-artifact@v4",
+            "with": {
+              "name": "odbc-release-verified",
+              "path": "${{ runner.temp }}/odbc-release"
+            }
+          },
+          {
+            "index": 2,
+            "name": "Verify checksums artifact"
+          },
+          {
+            "index": 3,
+            "name": "Require destination repository token"
+          },
+          {
+            "index": 4,
+            "name": "Publish archives to OJP ODBC Releases"
+          }
+        ]
+      },
+      "summary": {
+        "name": "ODBC release summary",
+        "needs": [
+          "plan",
+          "build",
+          "verify",
+          "publish"
+        ],
+        "if": "${{ !cancelled() && needs.plan.result == 'success' && needs.build.result == 'success' && needs.verify.result == 'success' }}",
+        "runs-on": "ubuntu-latest",
+        "source_line": 164,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Summarize run"
+          }
+        ]
+      }
+    }
+  },
+  "release.yml": {
+    "name": "Release to Maven Central & Docker Hub",
+    "on": {
+      "workflow_dispatch": {
+        "inputs": {
+          "dry_run": {
+            "description": "Dry run \u2014 build & version bump only, skip publishing and push",
+            "required": false,
+            "default": "false",
+            "type": "boolean"
+          },
+          "skip_maven_central": {
+            "description": "Skip Maven Central deployment and continue the remaining release steps",
+            "required": false,
+            "default": "false",
+            "type": "boolean"
+          },
+          "include_odbc": {
+            "description": "Also publish ODBC binaries for the same release version",
+            "required": false,
+            "default": "false",
+            "type": "boolean"
+          },
+          "release_version": {
+            "description": "Optional release version override (e.g. 1.2.0, 2.0.0). Leave blank to auto-derive from the current pom SNAPSHOT version.",
+            "required": false,
+            "default": "",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "plan-odbc": {
+        "name": "Validate optional ODBC release",
+        "runs-on": "ubuntu-latest",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 113,
+        "steps": [
+          {
+            "index": 1,
+            "uses": "actions/checkout@v5",
+            "with": {
+              "persist-credentials": false
+            }
+          },
+          {
+            "index": 2,
+            "name": "Validate ODBC version and publishing access when requested",
+            "id": "plan"
+          }
+        ]
+      },
+      "release": {
+        "name": "Release OJP",
+        "needs": "plan-odbc",
+        "runs-on": "ubuntu-latest",
+        "environment": "release",
+        "permissions": {
+          "contents": "write"
+        },
+        "concurrency": {
+          "group": "release",
+          "cancel-in-progress": false
+        },
+        "source_line": 154,
+        "steps": [
+          {
+            "index": 1,
+            "name": "Checkout repository",
+            "uses": "actions/checkout@v5",
+            "with": {
+              "fetch-depth": 0
+            }
+          },
+          {
+            "index": 2,
+            "name": "Configure Git identity"
+          },
+          {
+            "index": 3,
+            "name": "Verify Git push access",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 4,
+            "name": "Validate required secrets",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 5,
+            "name": "Validate Docker Hub credentials",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 6,
+            "name": "Set up JDK 25",
+            "uses": "actions/setup-java@v5",
+            "with": {
+              "java-version": 25,
+              "distribution": "temurin",
+              "cache": "maven"
+            }
+          },
+          {
+            "index": 7,
+            "name": "Show Maven version"
+          },
+          {
+            "index": 8,
+            "name": "Compute versions",
+            "id": "versions"
+          },
+          {
+            "index": 9,
+            "name": "Verify ODBC release version",
+            "if": "${{ inputs.include_odbc == true }}"
+          },
+          {
+            "index": 10,
+            "name": "Set release version (${{ steps.versions.outputs.release }})"
+          },
+          {
+            "index": 11,
+            "name": "Build all modules (no tests)"
+          },
+          {
+            "index": 12,
+            "name": "Download open source JDBC drivers",
+            "timeout-minutes": 5
+          },
+          {
+            "index": 13,
+            "name": "Build release Docker images",
+            "timeout-minutes": 15
+          },
+          {
+            "index": 14,
+            "name": "Verify executable server artifacts before publishing",
+            "timeout-minutes": 3
+          },
+          {
+            "index": 15,
+            "name": "Verify both Docker images before publishing",
+            "timeout-minutes": 10
+          },
+          {
+            "index": 16,
+            "name": "Deploy to Maven Central",
+            "id": "central_deploy",
+            "if": "${{ inputs.dry_run == false && inputs.skip_maven_central == false }}"
+          },
+          {
+            "index": 17,
+            "name": "Diagnose Central bundle",
+            "if": "${{ failure() && steps.central_deploy.outcome == 'failure' }}"
+          },
+          {
+            "index": 18,
+            "name": "Log in to Docker Hub",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 19,
+            "name": "Push tested Docker image (${{ steps.versions.outputs.release }})",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 20,
+            "name": "Update documentation to ${{ steps.versions.outputs.release }}"
+          },
+          {
+            "index": 21,
+            "name": "Commit release pom changes and create tag",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 22,
+            "name": "Set next development version (${{ steps.versions.outputs.next }})",
+            "if": "${{ steps.versions.outputs.is_prerelease == 'false' }}"
+          },
+          {
+            "index": 23,
+            "name": "Commit next development version",
+            "if": "${{ inputs.dry_run == false && steps.versions.outputs.is_prerelease == 'false' }}"
+          },
+          {
+            "index": 24,
+            "name": "Push commits and tag",
+            "if": "${{ inputs.dry_run == false }}"
+          },
+          {
+            "index": 25,
+            "name": "Create GitHub Release",
+            "if": "${{ inputs.dry_run == false }}",
+            "uses": "actions/github-script@v7",
+            "with": {}
+          },
+          {
+            "index": 26,
+            "name": "Release summary"
+          }
+        ]
+      },
+      "release-odbc": {
+        "name": "Release ODBC",
+        "needs": [
+          "plan-odbc",
+          "release"
+        ],
+        "if": "${{ inputs.include_odbc == true }}",
+        "uses": "./.github/workflows/release-odbc.yml",
+        "permissions": {
+          "contents": "read"
+        },
+        "source_line": 659,
+        "steps": []
+      }
+    }
+  }
+}
